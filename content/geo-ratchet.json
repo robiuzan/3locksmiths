@@ -72,12 +72,26 @@
     9403,
     9404,
     9405,
-    9406
+    9406,
+    9407,
+    94,
+    192,
+    193,
+    194,
+    196,
+    9101,
+    9102,
+    9302,
+    9303,
+    9304,
+    9203,
+    9205,
+    9206
   ],
   "baseline": {
     "price-row": 13,
-    "answer-block": 18,
-    "boilerplate": 3,
+    "answer-block": 5,
+    "boilerplate": 0,
     "arrival-minutes": 0,
     "geo-pattern": 0
   }
