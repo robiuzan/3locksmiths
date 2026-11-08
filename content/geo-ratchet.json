@@ -13,12 +13,22 @@
     119,
     100,
     109,
-    117
+    117,
+    99,
+    101,
+    120,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129
   ],
   "baseline": {
-    "price-row": 85,
-    "answer-block": 76,
-    "boilerplate": 89,
+    "price-row": 51,
+    "answer-block": 66,
+    "boilerplate": 59,
     "arrival-minutes": 24,
     "geo-pattern": 0
   }
