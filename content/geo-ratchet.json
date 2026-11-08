@@ -23,11 +23,18 @@
     126,
     127,
     128,
-    129
+    129,
+    9501,
+    9502,
+    9503,
+    9504,
+    9505,
+    9506,
+    9507
   ],
   "baseline": {
-    "price-row": 51,
-    "answer-block": 66,
+    "price-row": 47,
+    "answer-block": 59,
     "boilerplate": 59,
     "arrival-minutes": 24,
     "geo-pattern": 0
