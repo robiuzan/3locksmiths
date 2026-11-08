@@ -68,14 +68,14 @@ export default {
   // Deliberately carries NO price: the page states its ranges once, in `pricing` and
   // `specsTable` above. Eight more copies would be eight more numbers to keep in sync.
   //
-  // `image` names a KEY TYPE, not a model, and three plates serve all eight cards. That is not a
-  // shortcut: the copy declares only three types here, so eight distinct photographs could only
-  // have been made distinct by inventing differences no card claims. `intro` discloses the reuse
-  // — the two must ship together, because the sentence is the licence for the repetition.
+  // `image` names either a KEY TYPE plate (shared by the cards whose copy declares the same key)
+  // or, since 2026-11-08, the model's own key photograph (key-ford-<model>, docs/business-facts.md
+  // §D.15): פיאסטה and פומה, the two cards the owner confirmed on sheet brands2. `intro` discloses
+  // both — it must change with the mix, because the sentence is the licence for the repetition.
   keyModels: {
     heading: "דגמי מפתחות פורד שאנחנו משכפלים",
     intro:
-      "בפורד מותקנים שלושה סוגי מפתח – להב עם שבב, מארז מתקפל עם שלט מובנה או מפתח חכם עם התנעת לחצן. אתרו למטה את הדגם שברשותכם, ותדעו עוד לפני שאנחנו יוצאים אליכם איזה סוג מפתח מותקן בו ומה נדרש כדי לשכפל אותו. התמונות מדגימות את סוג המפתח ולא את הדגם עצמו – דגמים שמקבלים אצלנו אותו סוג מפתח מוצגים עם אותה תמונה.",
+      "בפורד מותקנים שלושה סוגי מפתח – להב עם שבב, מארז מתקפל עם שלט מובנה או מפתח חכם עם התנעת לחצן. אתרו למטה את הדגם שברשותכם, ותדעו עוד לפני שאנחנו יוצאים אליכם איזה סוג מפתח מותקן בו ומה נדרש כדי לשכפל אותו. חלק מהתמונות מציגות את המפתח של הדגם עצמו, והשאר מדגימות את סוג המפתח – דגמים שמקבלים אצלנו אותו סוג מפתח מוצגים שם עם אותה תמונה.",
     items: [
       {
         model: "פורד פוקוס",
@@ -106,8 +106,9 @@ export default {
         years: "2009 ואילך",
         keyType: "מפתח מתקפל או מפתח חכם",
         buttons: "3 לחצנים",
-        note: "עד דגמי 2017 מארז מתקפל עם שלט נעילה מובנה, ובדור החדש בגימורי Keyless מפתח חכם עם התנעת לחצן שדורש רישום ארוך יותר. שני הסוגים מופיעים בתמונה – מסרו דגם ושנת ייצור ונדע מיד באיזה מהם מדובר.",
-        image: "key-flip-or-smart",
+        note: "עד דגמי 2017 מארז מתקפל עם שלט נעילה מובנה, ובדור החדש בגימורי Keyless מפתח חכם עם התנעת לחצן שדורש רישום ארוך יותר. בתמונה המפתח החכם – מסרו דגם ושנת ייצור ונדע מיד באיזה מהם מדובר.",
+        image: "key-ford-fiesta",
+        alt: "מפתח חכם לפורד פיאסטה עם מחזיק מפתחות, מוחזק ביד על רקע גלגל הרכב",
       },
       {
         model: "פורד קוגה",
@@ -138,8 +139,9 @@ export default {
         years: "2019 ואילך",
         keyType: "מפתח מתקפל או מפתח חכם",
         buttons: "3 לחצנים",
-        note: "דגם חדש יחסית. בגימורי Keyless המפתח אינו נכנס לחריץ כלל, והשכפול מחייב ציוד שתומך במערכת ה-PATS העדכנית. שני הסוגים מופיעים בתמונה – מסרו דגם ושנת ייצור ונדע מיד באיזה מהם מדובר.",
-        image: "key-flip-or-smart",
+        note: "דגם חדש יחסית. בגימורי Keyless המפתח אינו נכנס לחריץ כלל, והשכפול מחייב ציוד שתומך במערכת ה-PATS העדכנית. בתמונה המפתח החכם – מסרו דגם ושנת ייצור ונדע מיד באיזה מהם מדובר.",
+        image: "key-ford-puma",
+        alt: "מפתח חכם לפורד פומה עם מחזיק מפתחות, מוחזק ביד על רקע חזית הרכב",
       },
     ],
     outro:

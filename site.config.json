@@ -246,6 +246,32 @@
           "category": "homepage"
         },
         {
+          "key": "3locksmiths/gallery/key-audi-q3.webp",
+          "sha256": "5b9bdc08bcaddeb34e9d15ae1b828aa2a4165d2fd0701d3ac7fe7bb6ba54f281",
+          "alt": "A hand holds an Audi smart key with three buttons and a colorful keychain, with a grey parked car blurred behind in warm low sun.",
+          "altHe": "יד אוחזת מפתח חכם של אאודי עם שלושה לחצנים ומחזיק מפתחות צבעוני, ומאחוריה רכב אפור חונה בשכונה באור שקיעה חם",
+          "width": 1200,
+          "height": 1200,
+          "bytes": 87278,
+          "kind": "raster",
+          "focal": null,
+          "legacySrc": null,
+          "category": "key-models"
+        },
+        {
+          "key": "3locksmiths/gallery/key-audi-q5.webp",
+          "sha256": "151c6f7adb39e1351e5021a9206f7709fb3cc1fc63951acb4711ca290bee2926",
+          "alt": "Hand holding an Audi smart key with a colorful keychain in front of the car's alloy wheel on the concrete floor of a covered parking garage.",
+          "altHe": "יד מחזיקה מפתח חכם של אאודי עם מחזיק מפתחות צבעוני, ומאחוריו גלגל הרכב עם צלחת הגלגל על רצפת חניון מקורה.",
+          "width": 1200,
+          "height": 1200,
+          "bytes": 97388,
+          "kind": "raster",
+          "focal": null,
+          "legacySrc": null,
+          "category": "key-models"
+        },
+        {
           "key": "3locksmiths/gallery/key-blade-chip.jpg",
           "sha256": "3026f105715b35242b7a17d7adcc3c98ef5582c645a96b843166eafbf137c857",
           "alt": "A one-piece car key with a plain black head and no buttons, its blade fixed straight out, lying on a pale grey surface",
@@ -259,6 +285,58 @@
           "category": null
         },
         {
+          "key": "3locksmiths/gallery/key-bmw-i3.webp",
+          "sha256": "93c99f24364f84fcac4cc96b5a13396a762d2fdcac8f2b479c35b10da3866fb9",
+          "alt": "A hand holds up a BMW smart key with buttons and a colourful keychain in front of the car's dark bonnet and grille under soft grey light.",
+          "altHe": "יד מחזיקה מפתח חכם של במוו עם לחצנים ומחזיק מפתחות צבעוני, וברקע חזית הרכב עם הגריל והמכסה הכהה באור אפור רך.",
+          "width": 1200,
+          "height": 1200,
+          "bytes": 78432,
+          "kind": "raster",
+          "focal": null,
+          "legacySrc": null,
+          "category": "key-models"
+        },
+        {
+          "key": "3locksmiths/gallery/key-byd-han.webp",
+          "sha256": "03eae4655ccc5db3a538b81a2ecd89e8d43229d41986fe24d25751042d39725a",
+          "alt": "Hand holding a black smart key with buttons and a colorful keychain in front of the grille and headlamp of a grey BYD parked beside a painted kerb.",
+          "altHe": "יד מחזיקה מפתח חכם שחור עם לחצנים ומחזיק מפתחות צבעוני מול גריל ופנס של BYD אפורה בצד רחוב ליד שפת מדרכה צבועה",
+          "width": 1200,
+          "height": 1200,
+          "bytes": 96712,
+          "kind": "raster",
+          "focal": null,
+          "legacySrc": null,
+          "category": "key-models"
+        },
+        {
+          "key": "3locksmiths/gallery/key-byd-song-plus-dm-i.webp",
+          "sha256": "41b50769dbf437605f61bcc35cc37967723d6043c546ca9401434c218153db46",
+          "alt": "Hand holding a black BYD smart key with buttons and a metal keychain in front of a white car's alloy wheel on grey garage concrete.",
+          "altHe": "יד אוחזת מפתח חכם שחור עם לחצנים ומחזיק מפתחות מתכתי מול גלגל הרכב של BYD לבן, על רצפת בטון אפורה במוסך.",
+          "width": 1200,
+          "height": 1200,
+          "bytes": 63480,
+          "kind": "raster",
+          "focal": null,
+          "legacySrc": null,
+          "category": "key-models"
+        },
+        {
+          "key": "3locksmiths/gallery/key-byd-tang.webp",
+          "sha256": "b50298d36b5e76660fb6644c2ed46ed754fc5d3f38e439f19137249f2eb3fc0e",
+          "alt": "A hand holds a black smart key with buttons and a keychain, with a blurred grey BYD SUV parked behind it in a covered concrete parking lot.",
+          "altHe": "יד מחזיקה מפתח חכם שחור עם לחצנים ומחזיק מפתחות, ומאחוריה רכב BYD אפור מטושטש בחניון מקורה עם עמודי בטון.",
+          "width": 1200,
+          "height": 1200,
+          "bytes": 85258,
+          "kind": "raster",
+          "focal": null,
+          "legacySrc": null,
+          "category": "key-models"
+        },
+        {
           "key": "3locksmiths/gallery/key-card.jpg",
           "sha256": "940524328a7883a0b6a8daadd3efa8674b56b9f33b0933ae8297b3bd531eb047",
           "alt": "A flat rectangular car key card with three buttons along one edge, lying on a pale grey surface",
@@ -270,6 +348,45 @@
           "focal": null,
           "legacySrc": null,
           "category": null
+        },
+        {
+          "key": "3locksmiths/gallery/key-citroen-berlingo.webp",
+          "sha256": "f510cac7bc757d04036e26de50f353bc966acc58e2462c75b782ef3a4721be1b",
+          "alt": "A hand holds a black flip key with buttons and a colorful keychain in front of a rain-damp Citroen with water beads on the bonnet and headlamp.",
+          "altHe": "יד מחזיקה מפתח מתקפל שחור עם לחצנים ומחזיק מפתחות צבעוני, מול חזית סיטרואן רטובה מגשם עם טיפות על הכיסוי והפנס",
+          "width": 1200,
+          "height": 1200,
+          "bytes": 76142,
+          "kind": "raster",
+          "focal": null,
+          "legacySrc": null,
+          "category": "key-models"
+        },
+        {
+          "key": "3locksmiths/gallery/key-citroen-c3-aircross.webp",
+          "sha256": "cb92e62d043239e09da5be2ccf00db0f297ddc38819d15c9f44fea21fa7a00e2",
+          "alt": "A hand holds a Citroen smart key with three buttons and a colorful keychain in front of the car's wheel, beside wet paving and a blue kerb.",
+          "altHe": "יד אוחזת מפתח חכם של סיטרואן עם שלושה לחצנים ומחזיק מפתחות צבעוני, וברקע גלגל הרכב על ריצוף רטוב ואבן שפה כחולה",
+          "width": 1200,
+          "height": 1200,
+          "bytes": 136308,
+          "kind": "raster",
+          "focal": null,
+          "legacySrc": null,
+          "category": "key-models"
+        },
+        {
+          "key": "3locksmiths/gallery/key-citroen-c4-cactus.webp",
+          "sha256": "47c1da664763ba95c7c45a43c3bdc861360d17510965c40990e03cc929723f37",
+          "alt": "A hand holds a black flip key with three buttons and a colorful keychain, with a grey Citroen parked in a residential lot behind it.",
+          "altHe": "יד מחזיקה מפתח מתקפל שחור עם שלושה לחצנים ומחזיק מפתחות צבעוני, ומאחוריה רכב סיטרואן אפור חונה בחניון בין בניינים.",
+          "width": 1200,
+          "height": 1200,
+          "bytes": 92484,
+          "kind": "raster",
+          "focal": null,
+          "legacySrc": null,
+          "category": "key-models"
         },
         {
           "key": "3locksmiths/gallery/key-flip-2btn.jpg",
@@ -324,6 +441,71 @@
           "category": null
         },
         {
+          "key": "3locksmiths/gallery/key-ford-fiesta.webp",
+          "sha256": "cde494eb518a0f201fe6654d63b6bbb7a81aa68679bf00a5a3eaccbc6f662616",
+          "alt": "A hand holds a black Ford smart key with three buttons and a keychain in front of a red car's wheel, on wet asphalt beside a painted kerb.",
+          "altHe": "יד אוחזת מפתח חכם שחור עם שלושה לחצנים ומחזיק מפתחות, ומאחוריו גלגל של פורד אדומה עם צלחת הגלגל על אספלט רטוב",
+          "width": 1200,
+          "height": 1200,
+          "bytes": 105006,
+          "kind": "raster",
+          "focal": null,
+          "legacySrc": null,
+          "category": "key-models"
+        },
+        {
+          "key": "3locksmiths/gallery/key-ford-puma.webp",
+          "sha256": "7684f27dfb9d5779b43397d5419a04dcebd02a7bebbadafb053a59851e0dc7d7",
+          "alt": "Hand holding a black Ford smart key with buttons and a keychain in front of a silver Ford with a grille and raindrops on the bonnet",
+          "altHe": "יד מחזיקה מפתח חכם שחור עם לחצנים ומחזיק מפתחות מול חזית רכב פורד עם גריל וטיפות גשם על מכסה המנוע",
+          "width": 1200,
+          "height": 1200,
+          "bytes": 109262,
+          "kind": "raster",
+          "focal": null,
+          "legacySrc": null,
+          "category": "key-models"
+        },
+        {
+          "key": "3locksmiths/gallery/key-hyundai-i30.webp",
+          "sha256": "73688ece32f06005bb7cc3a4e574ca0863f8196f38d0c74beac195fef689c2e7",
+          "alt": "Hand holding a Hyundai flip key with three buttons and a metal keychain, the car's wheel behind it on grey paving in low sun",
+          "altHe": "יד מחזיקה מפתח מתקפל של יונדאי עם שלושה לחצנים ומחזיק מפתחות מתכתי, ומאחוריו גלגל הרכב על רצפת אבנים אפורה באור שמש נמוך",
+          "width": 1200,
+          "height": 1200,
+          "bytes": 88814,
+          "kind": "raster",
+          "focal": null,
+          "legacySrc": null,
+          "category": "key-models"
+        },
+        {
+          "key": "3locksmiths/gallery/key-hyundai-santa-fe.webp",
+          "sha256": "5748ba62c1665e3a40969867f5783e11a96b347a264bb82692906e2b3889253f",
+          "alt": "Hand holding a black Hyundai separate remote fob with lock buttons and a keychain, in front of the car's alloy wheel in a covered parking lot",
+          "altHe": "יד מחזיקה שלט נפרד שחור עם לחצנים של יונדאי ומחזיק מפתחות צבעוני, ומאחוריו גלגל הרכב עם צלחת הגלגל בחניון מקורה",
+          "width": 1200,
+          "height": 1200,
+          "bytes": 79590,
+          "kind": "raster",
+          "focal": null,
+          "legacySrc": null,
+          "category": "key-models"
+        },
+        {
+          "key": "3locksmiths/gallery/key-mazda-2.webp",
+          "sha256": "7a755883a2fd6b8b65f50fe085068ef00f449a5e568344644d06aa91b1684edb",
+          "alt": "Hand holding a Mazda smart key with a colorful keychain in front of a car's alloy wheel, on grey paving under soft overcast light.",
+          "altHe": "יד מחזיקה מפתח חכם של מאזדה עם מחזיק מפתחות צבעוני, ומאחוריו גלגל הרכב עם חישוק סגסוגת על ריצוף אפור באור יום מעונן.",
+          "width": 1200,
+          "height": 1200,
+          "bytes": 90622,
+          "kind": "raster",
+          "focal": null,
+          "legacySrc": null,
+          "category": "key-models"
+        },
+        {
           "key": "3locksmiths/gallery/key-mazda-5.webp",
           "sha256": "69396de375bcb71a6af6fcb2528343428d220d3d3f33f0dc3ad655d323c760a4",
           "alt": "A hand holds a Mazda smart key with buttons and a keychain in front of a wet car wheel, beside a red and white painted kerb.",
@@ -350,6 +532,71 @@
           "category": "key-models"
         },
         {
+          "key": "3locksmiths/gallery/key-mitsubishi-space-star.webp",
+          "sha256": "8db4bc748d2bbf62debf71ea4c24b1b997d891ad03a70ac71c9576f0abacc0c6",
+          "alt": "A hand holds a remote-head car key with a colorful keychain in front of the grey front of a Mitsubishi, grille and headlamp behind, in a covered parking area.",
+          "altHe": "יד מחזיקה מפתח עם שלט מובנה ומחזיק מפתחות צבעוני מול חזית רכב מיצובישי אפורה, עם הגריל והפנס ברקע בחניון מקורה.",
+          "width": 1200,
+          "height": 1200,
+          "bytes": 66644,
+          "kind": "raster",
+          "focal": null,
+          "legacySrc": null,
+          "category": "key-models"
+        },
+        {
+          "key": "3locksmiths/gallery/key-opel-grandland.webp",
+          "sha256": "015ceccb22ba4008dd415959ad4293a7345c0118969e09d4013c542d999f3452",
+          "alt": "A hand holds a black smart key with three buttons and a colorful keychain in front of the grey front of an Opel car on a quiet street",
+          "altHe": "יד אוחזת מפתח חכם שחור עם שלושה לחצנים ומחזיק מפתחות צבעוני, מול חזית רכב אופל אפורה והגריל שלה ברחוב שקט",
+          "width": 1200,
+          "height": 1200,
+          "bytes": 85102,
+          "kind": "raster",
+          "focal": null,
+          "legacySrc": null,
+          "category": "key-models"
+        },
+        {
+          "key": "3locksmiths/gallery/key-opel-vivaro.webp",
+          "sha256": "c5b02aa6240dc94a026bf90ee3ec093e342f610a113af1a28ff72a022eb5ceba",
+          "alt": "A hand holds an Opel flip key with three buttons and a keychain in front of a car wheel, over damp paving in bright daylight.",
+          "altHe": "יד אוחזת מפתח מתקפל של אופל עם שלושה לחצנים ומחזיק מפתחות, ומאחוריו גלגל הרכב על ריצוף רטוב באור יום בהיר.",
+          "width": 1200,
+          "height": 1200,
+          "bytes": 91076,
+          "kind": "raster",
+          "focal": null,
+          "legacySrc": null,
+          "category": "key-models"
+        },
+        {
+          "key": "3locksmiths/gallery/key-peugeot-308.webp",
+          "sha256": "16d9a9ac0da8955a6a4a0601a0527098c956fd437da2fb385ecb1835d0217c36",
+          "alt": "A hand holds a black smart key with buttons and a metal keychain, with a blurred silver Peugeot hatchback parked behind it in midday light.",
+          "altHe": "יד מחזיקה מפתח חכם שחור עם לחצנים ומחזיק מפתחות מתכת, ומאחוריה רכב פיג׳ו אפור־זהוב חונה בחניון, מטושטש באור צהריים",
+          "width": 1200,
+          "height": 1200,
+          "bytes": 85228,
+          "kind": "raster",
+          "focal": null,
+          "legacySrc": null,
+          "category": "key-models"
+        },
+        {
+          "key": "3locksmiths/gallery/key-peugeot-5008.webp",
+          "sha256": "a18ce89d757e721e5bc079ad05a0060e3f37eee1de55bc7f53c0fcedd6381a2c",
+          "alt": "Hand holding a Peugeot smart key with three buttons and a colorful keychain, with the parked car blurred behind it beside a painted kerb in midday sun",
+          "altHe": "יד מחזיקה מפתח חכם של פיג׳ו עם שלושה לחצנים ומחזיק מפתחות צבעוני, ומאחוריה רכב שחנה ליד אבן שפה צבועה באור צהריים",
+          "width": 1200,
+          "height": 1200,
+          "bytes": 72558,
+          "kind": "raster",
+          "focal": null,
+          "legacySrc": null,
+          "category": "key-models"
+        },
+        {
           "key": "3locksmiths/gallery/key-remote-only.jpg",
           "sha256": "aeceb80b424e84b32180a7098cd594aa284c0f2374527c562f6ac608d92c462d",
           "alt": "A small separate car remote fob with two buttons on a steel keyring, no blade, on a pale grey surface",
@@ -361,6 +608,19 @@
           "focal": null,
           "legacySrc": null,
           "category": null
+        },
+        {
+          "key": "3locksmiths/gallery/key-renault-kadjar.webp",
+          "sha256": "b0931a0119ee1afae0427e2bc69edf6241b9b21b93e8be4bdfcfe9b2c75fe667",
+          "alt": "A hand holds a Renault flip key with three buttons and a colorful keychain in front of the car's grille on a quiet street.",
+          "altHe": "יד מחזיקה מפתח מתקפל של רנו עם שלושה לחצנים ומחזיק מפתחות צבעוני, מול הגריל בחזית הרכב הכחלחל ברחוב שקט.",
+          "width": 1200,
+          "height": 1200,
+          "bytes": 86442,
+          "kind": "raster",
+          "focal": null,
+          "legacySrc": null,
+          "category": "key-models"
         },
         {
           "key": "3locksmiths/gallery/key-skoda-fabia.webp",
@@ -402,6 +662,19 @@
           "category": "key-models"
         },
         {
+          "key": "3locksmiths/gallery/key-skoda-superb.webp",
+          "sha256": "7ecd3fa49df1046178e302bc0da10a67aa19ad28f01862a1f62279b16b654b38",
+          "alt": "A hand holds a black flip key with three buttons and an open blade on a keychain, with a grey Skoda parked on a quiet street behind it.",
+          "altHe": "יד אוחזת מפתח מתקפל שחור עם שלושה לחצנים, להב פתוח ומחזיק מפתחות, ומאחור סקודה אפורה חונה ברחוב שקט באור בוקר",
+          "width": 1200,
+          "height": 1200,
+          "bytes": 76732,
+          "kind": "raster",
+          "focal": null,
+          "legacySrc": null,
+          "category": "key-models"
+        },
+        {
           "key": "3locksmiths/gallery/key-smart-3btn.jpg",
           "sha256": "a1b537f973c8f02aeb749410a0090874ef7e7df4489b435f785503f247cb8b55",
           "alt": "A sealed black smart key fob with three buttons and no blade, lying on a pale grey surface",
@@ -426,6 +699,71 @@
           "focal": null,
           "legacySrc": null,
           "category": null
+        },
+        {
+          "key": "3locksmiths/gallery/key-suzuki-alto.webp",
+          "sha256": "4014868a806476fad05591fd5050bd555223293dc24407e95f04014fb30787d6",
+          "alt": "Hand holding a black flip key with three buttons and a colorful keychain in front of a Suzuki wheel on grey concrete in low sunlight",
+          "altHe": "יד מחזיקה מפתח מתקפל שחור עם שלושה לחצנים ומחזיק מפתחות צבעוני, ומאחוריו גלגל הרכב של סוזוקי על משטח בטון אפור באור שמש נמוך",
+          "width": 1200,
+          "height": 1200,
+          "bytes": 69304,
+          "kind": "raster",
+          "focal": null,
+          "legacySrc": null,
+          "category": "key-models"
+        },
+        {
+          "key": "3locksmiths/gallery/key-suzuki-baleno.webp",
+          "sha256": "4fae35b4e487e73ceeb4fad4b1d24edf6b615f47e13de66dd79ae24d34c4d23b",
+          "alt": "A hand holds a Suzuki smart key with a colorful keychain, with a grey Suzuki hatchback parked behind it in an open garage bay in bright daylight.",
+          "altHe": "יד מחזיקה מפתח חכם של סוזוקי עם מחזיק מפתחות צבעוני, ומאחוריה רכב סוזוקי אפור חונה במוסך פתוח באור יום חזק.",
+          "width": 1200,
+          "height": 1200,
+          "bytes": 72402,
+          "kind": "raster",
+          "focal": null,
+          "legacySrc": null,
+          "category": "key-models"
+        },
+        {
+          "key": "3locksmiths/gallery/key-suzuki-s-cross.webp",
+          "sha256": "ff2c08348b42279d62a972f6391a536ed512aacbc66ff406c1d3ec5b77833326",
+          "alt": "Hand holding a Suzuki smart key with buttons and a keychain in a garage bay, the front of the car and grille softly blurred behind in cloudy daylight.",
+          "altHe": "יד מחזיקה מפתח חכם של סוזוקי עם לחצנים ומחזיק מפתחות, ומאחוריה חזית הרכב עם גריל בחלל מוסך מוארי באור יום מעונן.",
+          "width": 1200,
+          "height": 1200,
+          "bytes": 67074,
+          "kind": "raster",
+          "focal": null,
+          "legacySrc": null,
+          "category": "key-models"
+        },
+        {
+          "key": "3locksmiths/gallery/key-volkswagen-jetta.webp",
+          "sha256": "549923acd06a4c8054d1b7fd82bd4d9d1283a8cdea1ec40ac501b2ad6ef07188",
+          "alt": "A hand holds a Volkswagen flip key with three buttons and a colorful keychain in front of the car's wheel, on a garage concrete floor.",
+          "altHe": "יד מחזיקה מפתח מתקפל של פולקסווגן עם שלושה לחצנים ומחזיק מפתחות צבעוני, על רקע גלגל הרכב וצלחת הגלגל ברצפת מוסך.",
+          "width": 1200,
+          "height": 1200,
+          "bytes": 71420,
+          "kind": "raster",
+          "focal": null,
+          "legacySrc": null,
+          "category": "key-models"
+        },
+        {
+          "key": "3locksmiths/gallery/key-volkswagen-polo.webp",
+          "sha256": "2f280b673ad136d7bbd1066e205c0ef29da4ae288f4b0860b2ad9264f2db7b19",
+          "alt": "A hand holds a black flip key with three buttons and a colorful keychain in front of the blurred grey front of a Volkswagen with grille and headlamp.",
+          "altHe": "יד מחזיקה מפתח מתקפל שחור עם שלושה לחצנים ומחזיק מפתחות צבעוני, מול חזית רכב פולקסווגן אפורה ומטושטשת עם גריל ופנס.",
+          "width": 1200,
+          "height": 1200,
+          "bytes": 64136,
+          "kind": "raster",
+          "focal": null,
+          "legacySrc": null,
+          "category": "key-models"
         }
       ]
     }
