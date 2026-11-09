@@ -37,6 +37,7 @@
  *   node scripts/scraped-copy.mjs      (exit 1 if demo content survives)
  */
 import { readFileSync, writeFileSync } from "node:fs";
+import { PRICE_VAT } from "../content/enriched/_prices.mjs";
 
 const PATH = "content/site.json";
 
@@ -207,7 +208,14 @@ const HOME_REWRITES = [
   {
     id: "home-calc-subtitle",
     from: "<p>קבל הערכת מחיר מהירה .</p>",
-    to: "<p>קבלו הערכת מחיר לפי סוג התקלה.</p>",
+    to: `<p>קבלו הערכת מחיר לפי סוג התקלה. ${PRICE_VAT}</p>`,
+  },
+  {
+    // Owner, 2026-11-09: every price includes VAT, and the price list must say so (§D.16).
+    // Carries the previous end state forward; the rule above covers a fresh scrape.
+    id: "home-calc-subtitle-vat",
+    from: "<p>קבלו הערכת מחיר לפי סוג התקלה.</p>",
+    to: `<p>קבלו הערכת מחיר לפי סוג התקלה. ${PRICE_VAT}</p>`,
   },
   { id: "home-calc-send", from: "</svg>Send message</a>", to: "</svg>שליחת הודעה</a>" },
   { id: "home-calc-switch-geresh", from: "החלפת סוויץ' רכב", to: "החלפת סוויץ׳ רכב" },

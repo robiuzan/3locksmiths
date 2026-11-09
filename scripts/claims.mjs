@@ -39,6 +39,7 @@
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { parse } from "node-html-parser";
+import { HOME_PRICE } from "../content/enriched/_prices.mjs";
 
 const PATH = "content/site.json";
 
@@ -390,9 +391,10 @@ const HOME_CLAIM_REWRITES = [
 
   // --- the calculator's prices: US DOLLARS on an Israeli site --------------------------------
   // The gogo theme's demo prices, shown as the calculator's result (quiz.js reads the text only).
-  // Car options take the sitewide rows (§D.1); options with no sitewide row say what sets the
-  // price. Home-side rows contradict each other across pages (a standard cylinder is 150–400,
-  // 300–600 or 350–550 ₪ depending on the page), so only the row those pages agree on is quoted.
+  // Car options take the sitewide rows (§D.1). Home options take the home bands chosen on
+  // 2026-11-09 (_prices.mjs HOME_PRICE, §D.16) — set by label in CALC_HOME_PRICES below, because
+  // this HTML is stateful: the dollar `from` strings are long gone, so these `to` values only
+  // matter after a re-scrape and must equal what CALC_HOME_PRICES writes.
   {
     id: "home-calc-car-opening",
     from: '<span class="price">$200 - $400</span>',
@@ -426,25 +428,25 @@ const HOME_CLAIM_REWRITES = [
   {
     id: "home-calc-home-stuck-key",
     from: '<span class="price">$150 - $250</span>',
-    to: '<span class="price">לפי בדיקת המנעול</span>',
+    to: `<span class="price">${HOME_PRICE.brokenKey}</span>`,
     group: true,
   },
   {
     id: "home-calc-home-cylinder",
     from: '<span class="price">$200 - $350</span>',
-    to: '<span class="price">לפי סוג הצילינדר</span>',
+    to: `<span class="price">${HOME_PRICE.cylinder}</span>`,
     group: true,
   },
   {
     id: "home-calc-home-multipoint-cylinder",
     from: '<span class="price">$300 - $500</span>',
-    to: '<span class="price">450 – 900 ₪</span>',
+    to: `<span class="price">${HOME_PRICE.cylinder}</span>`,
     group: true,
   },
   {
     id: "home-calc-home-latch",
     from: '<span class="price"> $250 - $450</span>',
-    to: '<span class="price">לפי בדיקה במקום</span>',
+    to: '<span class="price">טווח נמסר בטלפון</span>',
     group: true,
   },
   {
@@ -531,6 +533,28 @@ for (const r of HOME_CLAIM_REWRITES) {
     });
   }
 }
+// The calculator's home options, set by their label (claims-sheet answers 0, 2, 13 and 14 —
+// 2026-11-09, docs/business-facts.md §D.16). Each price span follows its label inside the same
+// .step-text, separated only by whitespace; the rewrite is idempotent and converges from any
+// earlier text. A label that is missing fails the pass instead of being skipped.
+const CALC_HOME_PRICES = [
+  ["תקיעת מפתח במנעול", HOME_PRICE.brokenKey],
+  ["החלפת צילינדר פשוט", HOME_PRICE.cylinder],
+  ["החלפת צילינדר רב-בריח/פלדלת", HOME_PRICE.cylinder],
+  ["תיקון מנגנון טריקה", "טווח נמסר בטלפון"],
+  ["החלפת מנגנון מלא לדלת ביטחון", HOME_PRICE.mechanism],
+];
+const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&");
+for (const [label, price] of CALC_HOME_PRICES) {
+  const re = new RegExp(
+    `(${escapeRe(label)}\\s*<span class="price">)[^<]*(</span>)`,
+    "g",
+  );
+  const n = (home.bodyHtml.match(re) ?? []).length;
+  if (n !== 1) homeFails.push(`calculator option "${label}": found ×${n}, expected 1`);
+  home.bodyHtml = home.bodyHtml.replace(re, (_, a, b) => `${a}${price}${b}`);
+}
+
 const homeHay = () =>
   [home.bodyHtml, ...(Array.isArray(home.jsonLd) ? home.jsonLd : [])].join("\n");
 for (const r of HOME_CLAIM_REWRITES) {

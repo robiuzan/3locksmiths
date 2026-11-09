@@ -8,7 +8,7 @@
  * is worse than either number alone. On 2026-11-04 the owner chose one model of four rows
  * (content/enriched/_prices.mjs, docs/business-facts.md §D.1).
  *
- * TWO RULES, read from the RENDERED content/site.json (the homepage is scraped markup, not a
+ * THREE RULES, read from the RENDERED content/site.json (the homepage is scraped markup, not a
  * module, so a module-level check could not see it):
  *
  *   price-whitelist  BLOCKING everywhere. On car pages (the "שכפול מפתח" family, the car
@@ -19,14 +19,22 @@
  *                    type's row. Full rule on pages in content/geo-ratchet.json `done`; elsewhere
  *                    the count may only fall.
  *
- * The classifier is deliberately literal. A label it cannot place (a generic "שכפול מפתח רכב
- * בגבעתיים", a cylinder, a keypad) is skipped, never guessed. Mutation-tested 2026-11-04.
+ *   home-price-row   BLOCKING everywhere (added 2026-11-09, docs/business-facts.md §D.16). A price
+ *                    whose label names a home-lock or keypad job — a door opening, a cylinder, a
+ *                    multi-point mechanism, a ממ״ד repair, a keypad disconnect — must equal that
+ *                    job's band in _prices.mjs HOME_PRICE / KEYPAD_PRICE. On a car page such a
+ *                    price is also what the whitelist accepts besides the four rows (the homepage
+ *                    calculator and the Holon house-key page 151 carry home jobs).
+ *
+ * The classifiers are deliberately literal. A label they cannot place (a generic "שכפול מפתח רכב
+ * בגבעתיים", a keypad type with no job) is skipped, never guessed. Mutation-tested 2026-11-04
+ * (car) and 2026-11-09 (home).
  *
  *   node scripts/check-prices.mjs [--verbose] [--ratchet] [--init]
  */
 import { readFileSync } from "node:fs";
 import { parse } from "node-html-parser";
-import { PRICE } from "../content/enriched/_prices.mjs";
+import { PRICE, HOME_PRICE, KEYPAD_PRICE } from "../content/enriched/_prices.mjs";
 import { _internals as CATALOG } from "../lib/enrich/catalog-image.mjs";
 import { judge } from "./check-ratchet.mjs";
 
@@ -67,11 +75,16 @@ const REMOTE = /שלט/;
 // Narrow on purpose: a bare "רגיל" or "להב" turns up in keypad and lock rows too.
 const MECHANICAL = /מכני|סטנדרטי|מפתח רגיל|להב בלבד|חיתוך בלבד/;
 
+// Keys whose job depends on the model generation, not the key type: Mercedes FBS4, BMW FEM/BDC
+// and the G generation, the BMW Display Key (claims-sheet answers 15, 22, 45 — 2026-11-09).
+const MODEL_DEPENDENT = /FEM|BDC|FBS4|Display Key|דור G/;
+
 export function classify(label) {
   const t = String(label ?? "")
     .replace(/\s+/g, " ")
     .trim();
   if (NO_KEY.test(t.replace(NEGATED_NO_KEY, " "))) return "byModel";
+  if (MODEL_DEPENDENT.test(t)) return "byModel";
   if (CAR_OPENING.test(t)) return "remoteOrOpening";
   if (PROGRAMMING.test(t)) return null;
   if (NOT_CAR_KEY.test(t)) return null;
@@ -84,6 +97,89 @@ export function classify(label) {
   if (REMOTE.test(s)) return "remoteOrOpening";
   if (MECHANICAL.test(s)) return "mechanical";
   return null;
+}
+
+// ---------------------------------------------------------------------------------------------
+// Home and keypad jobs (claims-sheet answers 2026-11-09, docs/business-facts.md §D.16): a label →
+// "home.<key>" / "keypad.<key>", or null. Same literal style as classify(): a label it cannot place
+// is skipped. A car label never reaches it — callers run classify() first.
+// ---------------------------------------------------------------------------------------------
+const CARISH = /רכב|סוויץ׳|סוויץ|מתג|הצתה|אימובילייזר|שבב|שלט/;
+const KEYPAD = /קודן|לוח מקשים/;
+// No \b here or below: JavaScript's \b only sees ASCII word characters, so it never fires next to
+// a Hebrew letter.
+const MAMAD = /ממ״ד|ממ"ד|ממד(?![א-ת])|מרחב מוגן/;
+// A sentence can name two jobs ("מפתח שנשבר … מסתיים בהחלפת צילינדר בטווח …"): the price belongs
+// to the job named by the LAST action word before it, so classification starts there.
+const ACTION = /(?:החלפ|התקנ|פתיח|חילוץ|שכפול|תיקון|כיוונון|שדרוג)/g;
+const H_BROKEN =
+  /חילוץ (?:של )?(?:ה)?(?:שבר|מפתח)|מפתח (?:שבור|שנשבר|נשבר|תקוע)|תקיעת מפתח/;
+const H_OPENING = /פתיחת (?:ה)?(?:דלת|דלתות|פלדלת)|דלת (?:בית |עסק )?(?:נעולה|שנטרקה)/;
+// Gaskets only: "כיוונון אטימה" is an adjustment, priced with the mechanism.
+const H_SEALS = /אטם|אטמים/;
+const H_MECHANISM =
+  /מנגנון(?: נעילה)? רב[-\s]?(?:בריח|נקודתי|נקודות)|מנגנון מלא|מנגנון שלם/;
+// Every Mul-T-Lock cylinder comes with a card (a protected key), so it is a security cylinder —
+// "צילינדר מולטילוק סטנדרטי" included (claims-sheet answer 2). A Mul-T-Lock KEY is H_KEY's.
+const H_SECURITY =
+  /צילינדר (?:ה)?(?:מגן|ביטחוני|ביטחון|מאובטח|מוגן|מוגבר)|(?:הגנת|מגן|נגד|הגנה מפני) קידוח|מולטילוק|עם כרטיס שכפול|כרטיס בקרה|עם מפתח מוגן/;
+// A card-protected key is copied only against its card, priced by model — never a number.
+const H_PROTECTED = /מולטילוק|כרטיס|מוגן/;
+const H_CYLINDER = /צילינדר/;
+// "צילינדר כזה נמצא בטווח …" points back at an earlier sentence — its job is not in the window.
+const H_PRONOUN = /צילינדר (?:כזה|זה|הזה)(?![א-ת])/;
+const H_INTERIOR = /דלת פנים|דלתות פנים/;
+// A key copy is a home job only when the label says what for — "שכפול מפתח טויוטה" is a car page.
+const H_KEY =
+  /(?:^(?:ה)?מפתח(?:ות)?|שכפול (?:ה)?מפתח(?:ות)?)[^|]{0,25}?(?:בית|לדלת|דירה|צילינדר|רב[-\s]?בריח|מולטילוק|ממ״ד)/;
+
+function homeJob(t) {
+  if (H_PRONOUN.test(t)) return null;
+  if (MAMAD.test(t)) {
+    if (H_SEALS.test(t)) return "home.mamadSeals";
+    if (/מנגנון|כיוונון|נעילה/.test(t)) return "home.mamadMechanism";
+    return null;
+  }
+  if (H_BROKEN.test(t)) return "home.brokenKey";
+  if (H_OPENING.test(t)) return "home.opening";
+  if (H_KEY.test(t)) return H_PROTECTED.test(t) ? "home.protectedKey" : "home.keyVisit";
+  if (H_MECHANISM.test(t)) return "home.mechanism";
+  if (H_SECURITY.test(t)) return "home.security";
+  if (H_INTERIOR.test(t)) return "home.interior";
+  if (H_CYLINDER.test(t)) return "home.cylinder";
+  return null;
+}
+
+export function classifyHome(label) {
+  const t = String(label ?? "")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (KEYPAD.test(t)) {
+    // A types table names a keypad ("קודן משולב עם ניתוק מעגל נוסף") — no job, so no band.
+    if (
+      /לוח מקשים|תיקון|אבחון|בדיקה|שחרור/.test(t) &&
+      !/התקנת|החלפת (?:ה)?(?:קודן|יחידת)/.test(t)
+    )
+      return "keypad.repair";
+    if (/התקנ|החלפ/.test(t)) return "keypad.install";
+    if (/^ניתוק|ניתוק (?:של )?(?:ה)?(?:קודן|יחידת|יחידה)/.test(t))
+      return "keypad.disconnect";
+    return null;
+  }
+  if (CARISH.test(t)) return null;
+  const at = [...t.matchAll(ACTION)].pop()?.index ?? 0;
+  return homeJob(t.slice(at)) ?? homeJob(t);
+}
+
+export function expectedHome(key) {
+  const [table, k] = key.split(".");
+  return (table === "keypad" ? KEYPAD_PRICE : HOME_PRICE)[k];
+}
+
+/** Only numeric ranges are held to a home band; "לפי דגם" / "נמסר…" are never a violation. */
+export function fitsHome(key, found) {
+  if (!/₪$/.test(found)) return true;
+  return found === expectedHome(key);
 }
 
 /** "200-350 ₪" / "200 – 350 ₪" → "200 – 350 ₪"; "לפי דגם…" → "לפי דגם"; anything else → raw. */
@@ -137,9 +233,11 @@ export function prosePrices(text) {
     const dash = after.indexOf(" – ");
     if (dash >= 0) after = after.slice(0, dash);
     const window = AFTER_KEY.test(after) ? after : before;
+    const key = classify(window);
     out.push({
       found: `${m[1]} – ${m[2]} ₪`,
-      key: classify(window),
+      key,
+      homeKey: key ? null : classifyHome(window),
       context: window.trim().slice(-70),
     });
   });
@@ -159,6 +257,7 @@ export function scanSite(site, manifest) {
   const scope = carScope(manifest);
   const rowViolations = [];
   const whitelistViolations = [];
+  const homeViolations = [];
   for (const page of site.pages) {
     const root = parse(page.bodyHtml || "", {
       blockTextElements: { script: false, style: false },
@@ -189,6 +288,32 @@ export function scanSite(site, manifest) {
             want: expected(key),
           });
         }
+        // Home rows are named by their first cell; the other cells describe ("… לדלת פנים",
+        // "… למנגנון רב נקודות") and would mislead the job match.
+        const first = cells.find((c, j) => j !== i && c) ?? "";
+        const homeKey = key ? null : classifyHome(first);
+        if (homeKey && !fitsHome(homeKey, found)) {
+          homeViolations.push({
+            id: page.id,
+            path: page.path,
+            where: "table",
+            label,
+            found,
+            want: expectedHome(homeKey),
+          });
+        }
+        // A table row on a car page is held to the whitelist too: a car row, or the band of the
+        // home / keypad job its label names.
+        if (scope.has(page.id) && /₪$/.test(found) && !ROWS.has(found)) {
+          if (!(homeKey && fitsHome(homeKey, found))) {
+            whitelistViolations.push({
+              id: page.id,
+              path: page.path,
+              found,
+              context: label.slice(0, 70),
+            });
+          }
+        }
       });
       tr.remove(); // keep table text out of the prose pass below
     }
@@ -198,7 +323,18 @@ export function scanSite(site, manifest) {
     // heading or card into the next ("…ארוכה יותר" + "שלט נעילה" read as one clause otherwise).
     const text = [main.structuredText, page.seo?.title, page.seo?.description].join("\n");
     for (const hit of prosePrices(text)) {
-      if (scope.has(page.id) && !ROWS.has(hit.found)) {
+      if (hit.homeKey && !fitsHome(hit.homeKey, hit.found)) {
+        homeViolations.push({
+          id: page.id,
+          path: page.path,
+          where: "prose",
+          label: hit.context,
+          found: hit.found,
+          want: expectedHome(hit.homeKey),
+        });
+      }
+      const homeOk = hit.homeKey && fitsHome(hit.homeKey, hit.found);
+      if (scope.has(page.id) && !ROWS.has(hit.found) && !homeOk) {
         whitelistViolations.push({
           id: page.id,
           path: page.path,
@@ -218,14 +354,14 @@ export function scanSite(site, manifest) {
       }
     }
   }
-  return { rowViolations, whitelistViolations };
+  return { rowViolations, whitelistViolations, homeViolations };
 }
 
 // ---------------------------------------------------------------------------------------------
 if (process.argv[1] && process.argv[1].endsWith("check-prices.mjs")) {
   const site = JSON.parse(readFileSync("content/site.json", "utf8"));
   const manifest = JSON.parse(readFileSync("content/enriched/_manifest.json", "utf8"));
-  const { rowViolations, whitelistViolations } = scanSite(site, manifest);
+  const { rowViolations, whitelistViolations, homeViolations } = scanSite(site, manifest);
   const path = (v) => {
     try {
       return decodeURIComponent(v.path);
@@ -245,6 +381,21 @@ if (process.argv[1] && process.argv[1].endsWith("check-prices.mjs")) {
   } else {
     console.log(
       "• price-whitelist: every range on a car page is one of the four rows ✅",
+    );
+  }
+
+  if (homeViolations.length) {
+    failed = true;
+    console.error(
+      `✗ home-price-row: ${homeViolations.length} home or keypad price(s) off their job's band (_prices.mjs HOME_PRICE / KEYPAD_PRICE):`,
+    );
+    for (const v of homeViolations)
+      console.error(
+        `    id ${v.id} ${path(v)} [${v.where}] "${v.label.slice(0, 80)}" → ${v.found}, want ${v.want}`,
+      );
+  } else {
+    console.log(
+      "• home-price-row: every home and keypad price sits on its job's band ✅",
     );
   }
 

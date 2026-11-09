@@ -43,6 +43,45 @@ export const KEY_TYPE_ROW = {
   "מפתח חדש ללא מקור": "byModel",
 };
 
+/**
+ * Home and business lock jobs — ONE band per job (claims-sheet answers, 2026-11-09,
+ * docs/business-facts.md §D.16). The owner asked Claude to answer the sheet's open questions from
+ * competitor research; these are the middle of what Israeli locksmiths publish and what Midrag
+ * customers paid in 2025 (daytime, part included). Like the car rows they are 🔶 — chosen, not an
+ * owner price list — and never an `Offer`.
+ *
+ * Door type does not move a cylinder's price; the cylinder type does. A door opening does not
+ * include a cylinder; a cylinder replacement does.
+ */
+export const HOME_PRICE = {
+  opening: "250 – 500 ₪", // פתיחת דלת נעולה (פלדלת ורב-בריח בחלק העליון); לא כולל צילינדר
+  cylinder: "350 – 550 ₪", // צילינדר רגיל / סטנדרטי / רב-בריח רגיל, כולל הצילינדר
+  security: "450 – 900 ₪", // צילינדר מגן / ביטחוני / מאובטח, וכל צילינדר מולטילוק עם כרטיס
+  mechanism: "450 – 900 ₪", // החלפת או תיקון מנגנון רב-בריח (רב-נקודתי) שלם; מקורי – לפי דגם
+  interior: "250 – 450 ₪", // מנעול לדלת פנים
+  brokenKey: "250 – 350 ₪", // חילוץ מפתח שנשבר בצילינדר של דלת
+  keyVisit: "250 – 350 ₪", // הגעה ושכפול מפתחות לדלת (רגילים או רב-בריח)
+  mamadSeals: "300 – 600 ₪", // החלפת אטמים בדלת ממ״ד
+  mamadMechanism: "450 – 900 ₪", // תיקון מנגנון נעילה או כיוונון בריחים בדלת ממ״ד
+  protectedKey: "לפי דגם", // מפתח מוגן עם כרטיס (מולטילוק וכד׳) – רק עם הכרטיס, לפי הדגם
+};
+
+/** Car keypad (קודן) jobs — the same bands as before, now tied to the job (§D.16). */
+export const KEYPAD_PRICE = {
+  disconnect: "300 – 600 ₪", // ניתוק קודן, כולל איתור היחידה ואבחון המעגל
+  repair: "300 – 600 ₪", // אבחון, בדיקה או תיקון של קודן קיים
+  install: "450 – 900 ₪", // התקנת יחידה חדשה, או החלפת יחידה קיימת כולל התקנה מחדש
+};
+
+/**
+ * VAT — ✅ owner, 2026-11-09: every price on the site includes VAT, and the price list must say
+ * so (docs/business-facts.md §D.16). Consumer Protection Law §17ד requires the price offered to a
+ * consumer to be the total price including VAT. Printed under every price table and in the
+ * homepage calculator; the table's price column says it too.
+ */
+export const PRICE_VAT = "כל המחירים כוללים מע״מ.";
+export const PRICE_COLUMN = "טווח מחיר (₪, כולל מע״מ)";
+
 /** Under every family price table (lib/enrich/render.mjs renderPricing). */
 export const PRICE_SCOPE =
   "טווח המחיר נמסר בטלפון לפני היציאה, לפי סוג המפתח, היצרן ושנת הייצור – והמחיר שסוכם אינו משתנה בשטח.";

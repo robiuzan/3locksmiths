@@ -157,7 +157,8 @@ scripts/               scrape → transform → pages → build-manifest → enr
 content/
   site.json            ⭐ 18.5 MB build artifact — NEVER hand-edit
   enriched/<id>.mjs    ⭐ 98 authored pages + _manifest.json (92xx guides, 93xx emergency)
-  enriched/_prices.mjs ⭐ the four car-key price rows (owner, 2026-11-04) — import, never retype
+  enriched/_prices.mjs ⭐ the four car-key price rows (owner, 2026-11-04) + the home and keypad
+                       bands (§D.16, 2026-11-09) — import, never retype
   enriched/_campaigns.mjs  ⭐ the announcement bar's lines and their windows — EDIT HERE
   enriched/_calendar.json  generated Israeli calendar (Hebcal, CC BY 4.0) — never hand-edit;
                            its hand-kept input is _calendar.overlay.json
@@ -325,7 +326,8 @@ literal Hebrew route **directory** (`app/מדריכים/`) breaks the Next 16 ex
   2026-11-04 it also carries the arrival rule: an arrival step or sentence may not promise minutes.
 - **The GEO pattern gates** (2026-11-04, all in `prebuild`): `scripts/check-prices.mjs` (every
   car-key price on its key type's row of `content/enriched/_prices.mjs`, read from the rendered
-  site, homepage included; a fifth number on a car page always fails), `scripts/check-answer-block.mjs`
+  site, homepage included; a fifth number on a car page always fails; since 2026-11-09 every home and
+  keypad job on its `HOME_PRICE` / `KEYPAD_PRICE` band too, `docs/business-facts.md` §D.16), `scripts/check-answer-block.mjs`
   (question heading + a 40–60 word first paragraph with a price or duration; and, on pages marked
   done, the checklist, 4–6 timed steps and the שחזור coverage of brand pages) and
   `scripts/check-boilerplate.mjs` (no first paragraph or FAQ answer copied across modules). They and

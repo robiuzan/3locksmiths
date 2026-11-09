@@ -592,6 +592,8 @@ between figures, slimmer limbs), so adopting it is a brand decision, not a free 
 | Price ranges        | four rows in `content/enriched/_prices.mjs` (2026-11-04)     | 🔶 ranges — §D.1            |
 | `priceRange`        | `₪₪`                                                         | ✅ manifest                 |
 | Warranty ("אחריות") | on the work and the coding, **no fixed term**                | ✅ owner 2026-11-04 — §D.2  |
+| Home / keypad bands | one band per job in `_prices.mjs` (2026-11-09)               | 🔶 chosen — §D.16           |
+| VAT                 | every price includes VAT; every price table says so          | ✅ owner 2026-11-09 — §D.16 |
 | Practices per job   | price by phone, fixed price, ownership check, pay after test | ✅ owner 2026-11-04 — §D.13 |
 | Response time       | "כ-20–40 דקות" and similar, per city                         | 🔶                          |
 | 24/7 availability   | **confirmed by the owner 2026-08-30** — see D.3              | ✅ owner instruction        |
@@ -1116,6 +1118,62 @@ then found faulty in calibration: the keychain's ring hangs from the bottom of t
 no hole. Eight further renders failed the same way or worse. The card keeps its glyph (`attach:
 false` in the Media Studio card map); the faulty file stays in the catalog, unused. A real phone
 photo of the key from the owner is the way forward.
+
+### D.16 The rollout claims sheet — answered by Claude at the owner's request, 2026-11-09
+
+The claims sheet for GEO rollout batches 1–7 (`docs/claims-sheets/2026-11-rollout.md`; interactive
+copy on claude.ai) had three parts. The owner marked all 1,200 page lines on 84 pages as correct, then
+wrote, on 2026-11-09: _"answer all the questions yourself (the ones I did not answer yet) with the
+best and accurate answer possible after researching other main competitors' sites, and as long as
+there is a consistency along the entire website"_. Claude answered the 106 questions, the 226
+sitewide lines and page 9302's 11 lines, and the site was changed to match.
+
+**How the answers were made.** Five research tracks (home-lock prices and times, car-key technical
+facts, Israeli car-locksmith competitors, car keypads, local place names) read 60+ sources —
+Midrag paid-price data (2025, VAT included), pro.co.il, d.co.il, carkeynow, keyforme, eyalock and
+others, Silca / Ilco / Xhorse / kfz-dietrich catalogues, Dacia and Kia owner manuals, icar.co.il
+Israeli trim listings, Wikipedia for place names, Israel Police / MDA for emergency numbers. Ten
+reviewers then attacked the draft answers on two lenses (consistency, evidence) and 161 findings
+were folded in; the general lines were marked and re-checked by a second agent each.
+
+**Status: 🔶 chosen, not owner-supplied.** These rest on the owner's delegation of 2026-11-09, not
+on his own price list or practice. They are the site's consistent position until he says otherwise.
+Never emit any of them as `Offer`.
+
+| Settled by the sheet                | Value                                                                                                                                                                                                                                                                                                              |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Home jobs — one band each           | `_prices.mjs` `HOME_PRICE`: opening 250 – 500 · cylinder 350 – 550 · security / Mul-T-Lock card 450 – 900 · multi-point mechanism 450 – 900 · interior lock 250 – 450 · broken-key extraction 250 – 350 · house-key visit 250 – 350 · ממ״ד seals 300 – 600 · ממ״ד mechanism 450 – 900 · card-protected key לפי דגם |
+| Keypad jobs                         | `KEYPAD_PRICE`: disconnect (incl. locating) 300 – 600 · repair / board 300 – 600 · install or replace a unit 450 – 900                                                                                                                                                                                             |
+| Which car row a key is on           | Inserted into a slot or ignition (CAS3, FOBIK) → 350 – 550, even with a START button; stays in the pocket → smart 450 – 900; FEM/BDC, FBS4, BMW G, Display Key → לפי דגם                                                                                                                                           |
+| Coding-only, lost-key deletion      | By key-type row (no 200 – 350 coding row); deleting a lost key is included when a new key is coded                                                                                                                                                                                                                 |
+| Night / Shabbat / holiday, distance | Never "no surcharge" and never an invented one: any effect is inside the range given by phone before dispatch                                                                                                                                                                                                      |
+| Visit fee                           | Never promised either way: if a visit costs something when the work is declined, that is said by phone first                                                                                                                                                                                                       |
+| Ownership / residence checks        | Car: licence + ID of the registered owner before coding **and before opening**; absent owner → written authorisation + IDs. Home: ID + an address document before opening a door (the owner's own 9205 line)                                                                                                       |
+| "No damage"                         | Describe the method, not the outcome: `פתיחה מבוקרת בכלים ייעודיים, שנועדה למנוע נזק`                                                                                                                                                                                                                              |
+| Child / animal locked in a car      | `100` or `101` first — an emergency call, not a locksmith call; us only after                                                                                                                                                                                                                                      |
+| Times                               | The §D.14 total wins and process steps add up inside it; car opening 10–30 from the start of work; cylinder 15–30 (to ~45); door opening 5–15 / 10–20 / 30–60                                                                                                                                                      |
+
+**Careful wording the owner can reverse** (11 sitewide lines asserted a fact only the business
+knows; the site now says less until he confirms): cylinder stock in the vans, a cheaper second key in
+the same visit, how the dispatching locksmith is chosen, warranty terms given in writing or orally,
+EV / hybrid coding coverage, van gear running without outside power, proof of address for copying a
+house key, landlord consent in a rented flat, keypad units carried in the van, Israeli-standard
+parts, and "we don't sell an unneeded upgrade". The sheet's notes say what each would restore.
+
+**VAT — ✅ owner, 2026-11-09: every price includes VAT**, in his words "i confirm that its include
+VAT. BUT DO mention it in the pricing list". Consumer Protection Law §17ד requires the price offered
+to a consumer to be the total price including VAT, and most competitors quote without it. The site
+now says so on every price table — the column reads `טווח מחיר (₪, כולל מע״מ)` and the line under it
+`כל המחירים כוללים מע״מ.` (`_prices.mjs` `PRICE_COLUMN`, `PRICE_VAT`; `lib/enrich/render.mjs`
+`renderPricing`) — and under the homepage calculator's title (`scripts/scraped-copy.mjs`
+`home-calc-subtitle`). If the business ever quotes before VAT, all of these must change the same day.
+
+**Open — the owner must answer:** payment methods, a night or distance surcharge, a visit fee, a
+warranty on supplied parts, and the vans' models (for underground parking). The site avoids all
+five until he says.
+
+The price gate learned the new bands the same day: `scripts/check-prices.mjs` **home-price-row**
+(blocking) holds every home and keypad label to its band, and a FEM/BDC / FBS4 label to לפי דגם.
 
 ## E. Coverage
 
