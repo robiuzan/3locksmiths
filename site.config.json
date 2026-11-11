@@ -415,6 +415,19 @@
           "category": "key-models"
         },
         {
+          "key": "3locksmiths/gallery/key-citroen-jumpy.webp",
+          "sha256": "6dc2483ff94b6ba8bedcc25500c6ff0b4da92a59ac170dc4cebcea9814ec3881",
+          "alt": "Hand holding a Citroen flip key with three buttons and a colorful keychain in front of the black steering wheel in bright daylight.",
+          "altHe": "יד מחזיקה מפתח מתקפל של סיטרואן עם שלושה לחצנים ומחזיק מפתחות צבעוני, מול הגה שחור בתא הנהג באור יום חזק.",
+          "width": 1200,
+          "height": 1200,
+          "bytes": 123118,
+          "kind": "raster",
+          "focal": null,
+          "legacySrc": null,
+          "category": "key-models"
+        },
+        {
           "key": "3locksmiths/gallery/key-dacia-logan.webp",
           "sha256": "1cc8f4a85a99130c781c2fa88a424faecf135eeb827610cbbc5534b5be4da6ff",
           "alt": "A hand holds a black two-button remote key fob with a colourful keychain in front of the wheel of a grey Dacia on a quiet street.",
@@ -532,6 +545,45 @@
           "category": "key-models"
         },
         {
+          "key": "3locksmiths/gallery/key-honda-accord.webp",
+          "sha256": "d0aeecb6f264c0c5c4780116c138befd266ec0a6277cd4b181fdad6586ed4fb4",
+          "alt": "Hand holding a cut remote-head car key with a keychain in front of a black Honda steering wheel with the chrome H badge.",
+          "altHe": "יד מחזיקה מפתח עם שלט מובנה והלהב חתוך, עם מחזיק מפתחות תלוי, מול הגה הונדה שחור עם סמל H כרום במרכזו.",
+          "width": 1200,
+          "height": 1200,
+          "bytes": 127662,
+          "kind": "raster",
+          "focal": null,
+          "legacySrc": null,
+          "category": "key-models"
+        },
+        {
+          "key": "3locksmiths/gallery/key-hyundai-i20.webp",
+          "sha256": "071069a8be4642205da818fc7215bfc9fab2e08bf47c7df59d2d028b1309b413",
+          "alt": "A hand holds a Hyundai flip key with three buttons and a colorful metal keychain in front of the steering wheel, with a blurred building outside.",
+          "altHe": "יד מחזיקה מפתח מתקפל של יונדאי עם שלושה לחצנים ומחזיק מפתחות מתכת צבעוני, מול ההגה בתוך הרכב, ומאחורי השמשה בניין מטושטש.",
+          "width": 1200,
+          "height": 1200,
+          "bytes": 84884,
+          "kind": "raster",
+          "focal": null,
+          "legacySrc": null,
+          "category": "key-models"
+        },
+        {
+          "key": "3locksmiths/gallery/key-hyundai-i25-accent.webp",
+          "sha256": "6ec2d73eabad59437c89036ff2ca817457ced13c13023c1c5285e67466673c03",
+          "alt": "A hand holds a Hyundai flip key with three buttons and a colorful keychain in front of the gray tailgate of a parked car in bright daylight.",
+          "altHe": "יד אוחזת מפתח מתקפל של יונדאי עם שלושה לחצנים ומחזיק מפתחות צבעוני, מול הדלת האחורית האפורה של הרכב באור יום חזק.",
+          "width": 1200,
+          "height": 1200,
+          "bytes": 107012,
+          "kind": "raster",
+          "focal": null,
+          "legacySrc": null,
+          "category": "key-models"
+        },
+        {
           "key": "3locksmiths/gallery/key-hyundai-i30.webp",
           "sha256": "73688ece32f06005bb7cc3a4e574ca0863f8196f38d0c74beac195fef689c2e7",
           "alt": "Hand holding a Hyundai flip key with three buttons and a metal keychain, the car's wheel behind it on grey paving in low sun",
@@ -584,6 +636,32 @@
           "category": "key-models"
         },
         {
+          "key": "3locksmiths/gallery/key-mazda-cx-3.webp",
+          "sha256": "af3e7d256e124268ba61b31f158beab9cd8053060e947dce608fd05826b7a94a",
+          "alt": "A hand holds a Mazda smart key with two buttons and a colorful keychain in front of the black steering wheel and its logo.",
+          "altHe": "יד אוחזת מפתח חכם של מאזדה עם שני לחצנים ומחזיק מפתחות צבעוני, מול גלגל ההגה השחור וסמל המותג במרכזו.",
+          "width": 1200,
+          "height": 1200,
+          "bytes": 97856,
+          "kind": "raster",
+          "focal": null,
+          "legacySrc": null,
+          "category": "key-models"
+        },
+        {
+          "key": "3locksmiths/gallery/key-mazda-cx-5.webp",
+          "sha256": "f8aa67dafcbd0bdb39a4689580c84e20f30478d118054378d998545c80707783",
+          "alt": "A hand holds a Mazda smart key with a colorful keychain in front of the steering wheel, lit by warm low sun from the side window.",
+          "altHe": "יד אוחזת מפתח חכם של מאזדה עם מחזיק מפתחות צבעוני מול ההגה, באור שמש חם מהחלון הצדדי.",
+          "width": 1200,
+          "height": 1200,
+          "bytes": 85454,
+          "kind": "raster",
+          "focal": null,
+          "legacySrc": null,
+          "category": "key-models"
+        },
+        {
           "key": "3locksmiths/gallery/key-mazda-cx-60.webp",
           "sha256": "ce4ca73d1785a7d38cb380f1a615d1ebaa0a19f61a60abb35659ffbf980db8bd",
           "alt": "Hand holding a Mazda smart key with three buttons and a colorful keychain in front of the rain-beaded car front and grille in a garage bay.",
@@ -597,6 +675,32 @@
           "category": "key-models"
         },
         {
+          "key": "3locksmiths/gallery/key-mercedes-a-class.webp",
+          "sha256": "f7a12e6b48975a7d1e71fbda6e5fabd14d19b56356d44a16265ae13fc7eca897",
+          "alt": "A hand holds a Mercedes key with a built-in remote and a colorful keychain below the badge on a dusty dark tailgate in warm low sun.",
+          "altHe": "יד מחזיקה מפתח עם שלט מובנה של מרצדס ומחזיק מפתחות צבעוני מתחת לסמל על דלת תא המטען האפורה והמאובקת, באור שקיעה חם",
+          "width": 1200,
+          "height": 1200,
+          "bytes": 142500,
+          "kind": "raster",
+          "focal": null,
+          "legacySrc": null,
+          "category": "key-models"
+        },
+        {
+          "key": "3locksmiths/gallery/key-mercedes-vito.webp",
+          "sha256": "6f1ac2ab079f1dc5561d9707a05b5f6cf4380cf08f2fd56de4bc144b02cd3b13",
+          "alt": "A hand holds a Mercedes insert key with buttons and a chrome head in front of the steering wheel, with a keychain hanging below in warm light.",
+          "altHe": "יד אוחזת מפתח נשלף של מרצדס עם לחצנים וראש מפתח כרום, מול גלגל ההגה ולוח המחוונים, ומחזיק מפתחות תלוי מתחתיו באור חם",
+          "width": 1200,
+          "height": 1200,
+          "bytes": 132444,
+          "kind": "raster",
+          "focal": null,
+          "legacySrc": null,
+          "category": "key-models"
+        },
+        {
           "key": "3locksmiths/gallery/key-mini-countryman-r60.webp",
           "sha256": "f6b50609a40fef374dae5d923ae34bc4bd11eb9d89bb2c2b73aa5f6630d4b277",
           "alt": "A hand holds a MINI insert key with three buttons and a colourful keychain in front of the car's wheel, in flat grey daylight.",
@@ -604,6 +708,19 @@
           "width": 1200,
           "height": 1200,
           "bytes": 74616,
+          "kind": "raster",
+          "focal": null,
+          "legacySrc": null,
+          "category": "key-models"
+        },
+        {
+          "key": "3locksmiths/gallery/key-mitsubishi-lancer.webp",
+          "sha256": "86b91211563087bd07c341bf75a5fb02b347cf66a54a2a44c17c0a1bfc333160",
+          "alt": "A hand holds a Mitsubishi key with a built-in remote head, blade and keychain in front of the steering wheel, seen from the driver's seat.",
+          "altHe": "יד מחזיקה מפתח עם שלט מובנה של מיצובישי מול ההגה, עם לחצנים בראש המפתח, להב מתכת ומחזיק מפתחות תלוי בטבעת.",
+          "width": 1200,
+          "height": 1200,
+          "bytes": 114324,
           "kind": "raster",
           "focal": null,
           "legacySrc": null,
@@ -630,6 +747,19 @@
           "width": 1200,
           "height": 1200,
           "bytes": 66644,
+          "kind": "raster",
+          "focal": null,
+          "legacySrc": null,
+          "category": "key-models"
+        },
+        {
+          "key": "3locksmiths/gallery/key-opel-astra.webp",
+          "sha256": "ec306ad84e4080462532326c4e7e936582ab2d901bb7e7d0445239704691282a",
+          "alt": "Hand holding a black flip key with buttons and a colorful keychain in front of the dusty tailgate of an Opel in a covered parking lot, in warm side light.",
+          "altHe": "יד מחזיקה מפתח מתקפל שחור עם לחצנים ומחזיק מפתחות צבעוני מול תא המטען המאובק של רכב אופל בחניון מקורה, באור צדדי חמים.",
+          "width": 1200,
+          "height": 1200,
+          "bytes": 101626,
           "kind": "raster",
           "focal": null,
           "legacySrc": null,
@@ -669,6 +799,19 @@
           "width": 1200,
           "height": 1200,
           "bytes": 78958,
+          "kind": "raster",
+          "focal": null,
+          "legacySrc": null,
+          "category": "key-models"
+        },
+        {
+          "key": "3locksmiths/gallery/key-peugeot-206.webp",
+          "sha256": "7c661e8f824972ba1d269d033163966be4282d882bc09b386a7fe163045575d0",
+          "alt": "Hand holding a Peugeot key with a built-in remote head and metal blade in front of a grey tailgate, with a metal keychain hanging below.",
+          "altHe": "יד מחזיקה מפתח עם שלט מובנה ולהב מתכת של פיג׳ו מול דלת תא מטען אפורה, ומחזיק מפתחות מתכתי תלוי מתחתיו",
+          "width": 1200,
+          "height": 1200,
+          "bytes": 92880,
           "kind": "raster",
           "focal": null,
           "legacySrc": null,
@@ -727,6 +870,19 @@
           "category": null
         },
         {
+          "key": "3locksmiths/gallery/key-renault-captur.webp",
+          "sha256": "32a462623885c24f95cdb323c5776f13aa1e16bf9dec9a6e9977619ed7d09a2c",
+          "alt": "A hand holds a Renault key card with a colorful keychain in front of the steering wheel, with a blurred building behind the windscreen.",
+          "altHe": "יד מחזיקה כרטיס חכם של רנו עם מחזיק מפתחות צבעוני מול ההגה, כשלוח המחוונים כהה ומאחורי השמשה בניין מטושטש.",
+          "width": 1200,
+          "height": 1200,
+          "bytes": 127296,
+          "kind": "raster",
+          "focal": null,
+          "legacySrc": null,
+          "category": "key-models"
+        },
+        {
           "key": "3locksmiths/gallery/key-renault-clio.webp",
           "sha256": "698fda8413b5f20b8665ef9b90ecb3a4377764fbf11f450c8364f3b020468121",
           "alt": "A hand holds a Renault remote-head key on a keychain in front of the car's wheel and centre cap, beside a painted kerb.",
@@ -747,6 +903,19 @@
           "width": 1200,
           "height": 1200,
           "bytes": 86442,
+          "kind": "raster",
+          "focal": null,
+          "legacySrc": null,
+          "category": "key-models"
+        },
+        {
+          "key": "3locksmiths/gallery/key-renault-megane.webp",
+          "sha256": "fd136f756eacee58f40d0598edc4b9f64cf22f9c501b841c3cd78f53a2242a07",
+          "alt": "Hand holding a black Renault key card with buttons and a colorful keychain in front of a dusty grey tailgate with the diamond badge.",
+          "altHe": "יד אוחזת כרטיס חכם שחור עם לחצנים ומחזיק מפתחות צבעוני, מול דלת תא המטען המאובקת של רנו אפורה עם סמל הלוגו.",
+          "width": 1200,
+          "height": 1200,
+          "bytes": 117472,
           "kind": "raster",
           "focal": null,
           "legacySrc": null,
@@ -896,6 +1065,19 @@
           "category": "key-models"
         },
         {
+          "key": "3locksmiths/gallery/key-suzuki-jimny.webp",
+          "sha256": "873bc7cb5cedbfc7c3751c5f4d6596f772fb85c62d2cbeaf3994038ff27d3a90",
+          "alt": "A hand holds a remote-head car key with a straight blade and a keychain in front of the green tailgate of a Suzuki in a covered parking area.",
+          "altHe": "יד אוחזת מפתח עם שלט מובנה ולהב ישר על מחזיק מפתחות מול דלת תא המטען הירוקה של סוזוקי בחניון מקורה",
+          "width": 1200,
+          "height": 1200,
+          "bytes": 65530,
+          "kind": "raster",
+          "focal": null,
+          "legacySrc": null,
+          "category": "key-models"
+        },
+        {
           "key": "3locksmiths/gallery/key-suzuki-s-cross.webp",
           "sha256": "ff2c08348b42279d62a972f6391a536ed512aacbc66ff406c1d3ec5b77833326",
           "alt": "Hand holding a Suzuki smart key with buttons and a keychain in a garage bay, the front of the car and grille softly blurred behind in cloudy daylight.",
@@ -922,6 +1104,19 @@
           "category": "key-models"
         },
         {
+          "key": "3locksmiths/gallery/key-suzuki-vitara.webp",
+          "sha256": "90ab9a3125b2c8b5db00ba1a011809f70919307dbeb072ff2a18990e5373aec7",
+          "alt": "A hand holds up a Suzuki smart key with buttons and a keychain in front of the dusty tailgate of a parked car in warm low sun.",
+          "altHe": "יד מחזיקה מפתח חכם של סוזוקי עם לחצנים ומחזיק מפתחות מול דלת תא המטען המאובקת של הרכב באור שמש חמים",
+          "width": 1200,
+          "height": 1200,
+          "bytes": 124156,
+          "kind": "raster",
+          "focal": null,
+          "legacySrc": null,
+          "category": "key-models"
+        },
+        {
           "key": "3locksmiths/gallery/key-toyota-rav4.webp",
           "sha256": "eb915d7d58346095245e295a60bda03a73d2ab30b97f15ee05d1ae6e659c54cb",
           "alt": "A hand holds a Toyota smart key with buttons and a keychain in front of the car's wheel, with rain beads on the paint.",
@@ -929,6 +1124,19 @@
           "width": 1200,
           "height": 1200,
           "bytes": 109380,
+          "kind": "raster",
+          "focal": null,
+          "legacySrc": null,
+          "category": "key-models"
+        },
+        {
+          "key": "3locksmiths/gallery/key-toyota-yaris.webp",
+          "sha256": "41546f867d4a90aa6d5a47c1e38ac1a9a9e7dab38d5cd8db183408241eaa2f60",
+          "alt": "Hand holding a Toyota remote-head key with lock buttons and a keychain in front of a silver tailgate in a covered parking lot.",
+          "altHe": "יד אוחזת מפתח עם שלט מובנה ולחצנים, עם מחזיק מפתחות תלוי, מול דלת תא המטען האפורה של טויוטה בחניון מקורה.",
+          "width": 1200,
+          "height": 1200,
+          "bytes": 70626,
           "kind": "raster",
           "focal": null,
           "legacySrc": null,
