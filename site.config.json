@@ -376,6 +376,19 @@
           "category": null
         },
         {
+          "key": "3locksmiths/gallery/key-chevrolet-cruze.webp",
+          "sha256": "5644699377e616bdf523f3bb78434073f5821236697119259ed6357528fd27b8",
+          "alt": "A hand holds a black transponder chip key with a colorful keychain in front of the tailgate of a grey Chevrolet, below the gold bowtie badge.",
+          "altHe": "יד מחזיקה מפתח עם שבב וראש שחור ומחזיק מפתחות צבעוני מול דלת תא המטען של שברולט אפורה, מתחת לסמל הזהב",
+          "width": 1200,
+          "height": 1200,
+          "bytes": 76640,
+          "kind": "raster",
+          "focal": null,
+          "legacySrc": null,
+          "category": "key-models"
+        },
+        {
           "key": "3locksmiths/gallery/key-citroen-berlingo.webp",
           "sha256": "7da5b3c938ab639bf9d9566e0f5bbdd875a07e0df3c685d755cae57b57b4d4d7",
           "alt": "A hand holds a black flip key with buttons and a keychain in front of the wheel of a silver Citroen on damp garage concrete.",
@@ -558,6 +571,19 @@
           "category": "key-models"
         },
         {
+          "key": "3locksmiths/gallery/key-honda-hr-v.webp",
+          "sha256": "0d0a00c038f272760f97e7cc3a721474f87edbc56c0ae769366aee45606bdff2",
+          "alt": "A hand holds a black Honda flip key with three buttons and a keychain in front of a dusty grey tailgate.",
+          "altHe": "יד מחזיקה מפתח מתקפל של הונדה עם שלושה לחצנים ומחזיק מפתחות, מול דלת תא המטען המאובקת של רכב אפור.",
+          "width": 1200,
+          "height": 1200,
+          "bytes": 123468,
+          "kind": "raster",
+          "focal": null,
+          "legacySrc": null,
+          "category": "key-models"
+        },
+        {
           "key": "3locksmiths/gallery/key-hyundai-i20.webp",
           "sha256": "071069a8be4642205da818fc7215bfc9fab2e08bf47c7df59d2d028b1309b413",
           "alt": "A hand holds a Hyundai flip key with three buttons and a colorful metal keychain in front of the steering wheel, with a blurred building outside.",
@@ -688,6 +714,19 @@
           "category": "key-models"
         },
         {
+          "key": "3locksmiths/gallery/key-mercedes-sprinter.webp",
+          "sha256": "1a022d0286e055379813d51ad02301be100b5916dca36ccd8492a6eb95dcf1c3",
+          "alt": "A hand holds a Mercedes insert key with buttons and a keychain in front of the steering wheel, with dark dials and a cloudy windscreen behind.",
+          "altHe": "יד מחזיקה מפתח נשלף של מרצדס עם לחצנים ומחזיק מפתחות מול גלגל ההגה, ומאחוריו לוח שעונים כהה וחלון מוצל באור מעונן",
+          "width": 1200,
+          "height": 1200,
+          "bytes": 100938,
+          "kind": "raster",
+          "focal": null,
+          "legacySrc": null,
+          "category": "key-models"
+        },
+        {
           "key": "3locksmiths/gallery/key-mercedes-vito.webp",
           "sha256": "6f1ac2ab079f1dc5561d9707a05b5f6cf4380cf08f2fd56de4bc144b02cd3b13",
           "alt": "A hand holds a Mercedes insert key with buttons and a chrome head in front of the steering wheel, with a keychain hanging below in warm light.",
@@ -714,6 +753,32 @@
           "category": "key-models"
         },
         {
+          "key": "3locksmiths/gallery/key-mitsubishi-asx.webp",
+          "sha256": "2bed81837288e884845575361db6b5db064c7f866b9219ec80fdc008230b7d03",
+          "alt": "A hand holds a black smart key with three buttons and a metal keychain in front of a grey Mitsubishi tailgate and red tail lamp.",
+          "altHe": "יד מחזיקה מפתח חכם שחור עם לחצנים ומחזיק מפתחות מתכתי מול תא המטען האפור של מיצובישי, ליד פנס אחורי אדום.",
+          "width": 1200,
+          "height": 1200,
+          "bytes": 102586,
+          "kind": "raster",
+          "focal": null,
+          "legacySrc": null,
+          "category": "key-models"
+        },
+        {
+          "key": "3locksmiths/gallery/key-mitsubishi-colt.webp",
+          "sha256": "951beec37898811b9a128cc08705b071246e0af6c739442c66e926b4fb21d24e",
+          "alt": "Hand holding a black flip key with two buttons and an open blade and a keychain in front of the dusty tailgate of a Mitsubishi in daylight.",
+          "altHe": "יד אוחזת מפתח מתקפל שחור עם שני לחצנים ולהב פתוח ומחזיק מפתחות, מול דלת תא המטען המאובקת של מיצובישי באור יום.",
+          "width": 1200,
+          "height": 1200,
+          "bytes": 77606,
+          "kind": "raster",
+          "focal": null,
+          "legacySrc": null,
+          "category": "key-models"
+        },
+        {
           "key": "3locksmiths/gallery/key-mitsubishi-lancer.webp",
           "sha256": "86b91211563087bd07c341bf75a5fb02b347cf66a54a2a44c17c0a1bfc333160",
           "alt": "A hand holds a Mitsubishi key with a built-in remote head, blade and keychain in front of the steering wheel, seen from the driver's seat.",
@@ -734,6 +799,19 @@
           "width": 1200,
           "height": 1200,
           "bytes": 119718,
+          "kind": "raster",
+          "focal": null,
+          "legacySrc": null,
+          "category": "key-models"
+        },
+        {
+          "key": "3locksmiths/gallery/key-mitsubishi-outlander.webp",
+          "sha256": "3ed8c728c6a132ffb76c4ee22b755f77fec7eef94ee2b84a4ca77e7ec67a843d",
+          "alt": "Hand holding a Mitsubishi remote-head key with blade and buttons in front of the steering wheel, a colorful keychain hanging below.",
+          "altHe": "יד אוחזת מפתח עם שלט מובנה ולהב מול ההגה של מיצובישי, עם לחצנים ומחזיק מפתחות צבעוני תלוי מתחת לראש המפתח.",
+          "width": 1200,
+          "height": 1200,
+          "bytes": 126860,
           "kind": "raster",
           "focal": null,
           "legacySrc": null,
@@ -831,6 +909,19 @@
           "category": "key-models"
         },
         {
+          "key": "3locksmiths/gallery/key-peugeot-307.webp",
+          "sha256": "ab20fae5bcd3c1c13a20e590b351de524f2e0b3a95300134e4f59650e3f884eb",
+          "alt": "A hand holds a black Peugeot flip key with buttons and a colorful keychain in front of the steering wheel, with the dashboard dials behind.",
+          "altHe": "יד אוחזת מפתח מתקפל של פיג׳ו עם לחצנים ומחזיק מפתחות צבעוני מול ההגה, ומאחוריו לוח השעונים וחלון הרכב באור רך",
+          "width": 1200,
+          "height": 1200,
+          "bytes": 102202,
+          "kind": "raster",
+          "focal": null,
+          "legacySrc": null,
+          "category": "key-models"
+        },
+        {
           "key": "3locksmiths/gallery/key-peugeot-308.webp",
           "sha256": "16d9a9ac0da8955a6a4a0601a0527098c956fd437da2fb385ecb1835d0217c36",
           "alt": "A hand holds a black smart key with buttons and a metal keychain, with a blurred silver Peugeot hatchback parked behind it in midday light.",
@@ -903,6 +994,19 @@
           "width": 1200,
           "height": 1200,
           "bytes": 86442,
+          "kind": "raster",
+          "focal": null,
+          "legacySrc": null,
+          "category": "key-models"
+        },
+        {
+          "key": "3locksmiths/gallery/key-renault-kangoo.webp",
+          "sha256": "caa762fb8675f733c1b62fc8078113b12266e5ec95afa43d80ee335e73e7f6e4",
+          "alt": "Hand holding a Renault remote-head key with two buttons and a colorful keychain in front of the steering wheel, soft daylight through the windscreen.",
+          "altHe": "יד מחזיקה מפתח עם שלט מובנה ולהב קבוע מול ההגה של רנו, עם מחזיק מפתחות צבעוני תלוי מהטבעת ואור יום רך מבעד לשמשה.",
+          "width": 1200,
+          "height": 1200,
+          "bytes": 76154,
           "kind": "raster",
           "focal": null,
           "legacySrc": null,
@@ -1039,6 +1143,32 @@
           "category": null
         },
         {
+          "key": "3locksmiths/gallery/key-subaru-impreza.webp",
+          "sha256": "2ca39676ff67c2d15b77a9698aa9f9dd9eca1a37d752bbe92e5945d9e5458f0a",
+          "alt": "A hand holds a Subaru smart key with a colorful keychain in front of the steering wheel, with a parking lot visible through the windscreen.",
+          "altHe": "יד אוחזת מפתח חכם של סובארו עם מחזיק מפתחות צבעוני מול ההגה, ומבעד לשמשה שמאחוריו נראים חניון ובניין באור יום רך.",
+          "width": 1200,
+          "height": 1200,
+          "bytes": 114200,
+          "kind": "raster",
+          "focal": null,
+          "legacySrc": null,
+          "category": "key-models"
+        },
+        {
+          "key": "3locksmiths/gallery/key-subaru-levorg.webp",
+          "sha256": "7767dc8df832c4ca6ec7de1abc7e48cfe3e123b9aae9237d1e011be67fa604ec",
+          "alt": "Hand holding a Subaru key with a built-in remote head and metal blade in front of the steering wheel, a colorful keychain hanging below.",
+          "altHe": "יד מחזיקה מפתח עם שלט מובנה של סובארו מול ההגה, עם להב מתכת, שלושה לחצנים ומחזיק מפתחות צבעוני תלוי מתחתיו.",
+          "width": 1200,
+          "height": 1200,
+          "bytes": 129894,
+          "kind": "raster",
+          "focal": null,
+          "legacySrc": null,
+          "category": "key-models"
+        },
+        {
           "key": "3locksmiths/gallery/key-suzuki-alto.webp",
           "sha256": "4014868a806476fad05591fd5050bd555223293dc24407e95f04014fb30787d6",
           "alt": "Hand holding a black flip key with three buttons and a colorful keychain in front of a Suzuki wheel on grey concrete in low sunlight",
@@ -1104,6 +1234,19 @@
           "category": "key-models"
         },
         {
+          "key": "3locksmiths/gallery/key-suzuki-sx4.webp",
+          "sha256": "da417952c75f4e42e77425419ee0375cf010134b21b5f10f8edb0f34292bc73b",
+          "alt": "A hand holds a black Suzuki smart key with two buttons and a colorful keychain in front of the steering wheel, with a rain-wet windscreen behind.",
+          "altHe": "יד אוחזת מפתח חכם שחור של סוזוקי עם שני לחצנים ומחזיק מפתחות צבעוני, מול הגה שחור בתוך הרכב ושמשה רטובה מאחור.",
+          "width": 1200,
+          "height": 1200,
+          "bytes": 126726,
+          "kind": "raster",
+          "focal": null,
+          "legacySrc": null,
+          "category": "key-models"
+        },
+        {
           "key": "3locksmiths/gallery/key-suzuki-vitara.webp",
           "sha256": "90ab9a3125b2c8b5db00ba1a011809f70919307dbeb072ff2a18990e5373aec7",
           "alt": "A hand holds up a Suzuki smart key with buttons and a keychain in front of the dusty tailgate of a parked car in warm low sun.",
@@ -1111,6 +1254,19 @@
           "width": 1200,
           "height": 1200,
           "bytes": 124156,
+          "kind": "raster",
+          "focal": null,
+          "legacySrc": null,
+          "category": "key-models"
+        },
+        {
+          "key": "3locksmiths/gallery/key-toyota-hilux.webp",
+          "sha256": "7aad56e7c4d49f9e4f8e3eca99fc6ab08ae8a1e2e847084acb3efbb5b01c08b9",
+          "alt": "Hand holding a black flip key with lock and unlock buttons and a colorful keychain in front of the dusty tailgate of a Toyota pickup in warm light.",
+          "altHe": "יד מחזיקה מפתח מתקפל שחור עם לחצנים ולהב נשלף ומחזיק מפתחות צבעוני, מול גב רכב טויוטה אפור מאובק באור שקיעה חם.",
+          "width": 1200,
+          "height": 1200,
+          "bytes": 73520,
           "kind": "raster",
           "focal": null,
           "legacySrc": null,
