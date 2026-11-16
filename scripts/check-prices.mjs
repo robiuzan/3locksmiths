@@ -24,7 +24,8 @@
  *                    multi-point mechanism, a ממ״ד repair, a keypad disconnect — must equal that
  *                    job's band in _prices.mjs HOME_PRICE / KEYPAD_PRICE. On a car page such a
  *                    price is also what the whitelist accepts besides the four rows (the homepage
- *                    calculator and the Holon house-key page 151 carry home jobs).
+ *                    calculator and the Holon page 147 carry home jobs — 147 took over the
+ *                    house-key block of page 151 when 151 was merged into it on 2026-11-16).
  *
  * The classifiers are deliberately literal. A label they cannot place (a generic "שכפול מפתח רכב
  * בגבעתיים", a keypad type with no job) is skipped, never guessed. Mutation-tested 2026-11-04

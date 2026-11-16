@@ -180,7 +180,8 @@ Two corrections:
 The business node's own `areaServed` **is** now derived from the location set — `scripts/enrich.mjs`
 builds `CITIES` from `content/enriched/_manifest.json`, so it tracks the routes automatically and
 cannot go stale the way the old hardcoded 15-city array did. It currently emits 23 unique places
-(25 location pages, minus the נתניה and חולון duplicate-slug pairs): 22 `City` and one
+(24 location pages, minus the נתניה duplicate-slug pair — the חולון pair was merged 2026-11-16):
+22 `City` and one
 `AdministrativeArea`.
 
 ⚠️ This means the schema makes a **machine-readable coverage claim on ~100 pages** even though

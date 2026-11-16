@@ -412,6 +412,13 @@ function sitemapBody(groups) {
 // line 401 discards every `p.generated` page BEFORE consulting this set, so a generated path can
 // never reach it.
 //
+// The third is a MERGED twin: page 151 (/locations/שכפול-מפתח-חולון/, the Holon house-key page)
+// was folded into its car-key twin 147 (/locations/שכפול-מפתחות-חולון/) on the owner's decision
+// of 2026-11-16, when every city page was refocused on שכפול מפתח רכב. The two had split one
+// query (`שכפול מפתחות בחולון`, docs/geo-observations.md §1.2). public/_redirects and a zone
+// Redirect Rule 301 it to 147; 147 carries a short Holon home-key block so the redirect lands on
+// a page that still answers the old intent.
+//
 // ⚠️ These strings are matched with a raw `Set.has(p.path)` — no decode, no normalisation. They
 // must be LOWERCASE percent-encoded exactly as content/site.json stores them. A decoded Hebrew
 // literal does not match, and nothing asserts that an entry hit: it fails silently and the page
@@ -429,6 +436,8 @@ const PRUNE_PATHS = new Set([
   "/locations/%d7%a9%d7%9b%d7%a4%d7%95%d7%9c-%d7%9e%d7%a4%d7%aa%d7%97-%d7%91%d7%90%d7%a8-%d7%a9%d7%91%d7%a2/",
   // ירושלים — withdrawn 2026-09-02
   "/locations/%d7%a9%d7%9b%d7%a4%d7%95%d7%9c-%d7%9e%d7%a4%d7%aa%d7%97-%d7%91%d7%99%d7%a8%d7%95%d7%a9%d7%9c%d7%99%d7%9d/",
+  // חולון, page 151 — merged into 147 on 2026-11-16
+  "/locations/%d7%a9%d7%9b%d7%a4%d7%95%d7%9c-%d7%9e%d7%a4%d7%aa%d7%97-%d7%97%d7%95%d7%9c%d7%95%d7%9f/",
 ]);
 
 // The homepage's "המאמרים האחרונים שלנו" band, whose only card was the "Hello world!" demo post

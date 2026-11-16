@@ -110,14 +110,20 @@ Typing a region as a `City` is a factual error in the graph. See `/schema-struct
 
 ## 5. Duplicate-city slugs
 
-Two cities have two live pages each:
+One city has two live pages:
 
 - `/locations/שכפול-מפתח-בנתניה/` **and** `/locations/שכפול-מפתחות-בנתניה/`
-- `/locations/שכפול-מפתח-חולון/` **and** `/locations/שכפול-מפתחות-חולון/`
 
-Both of each pair are live WordPress URLs holding ranking signal. Assess cannibalisation — titles and
-descriptions currently differ, so it is not acute — but **a merge is only ever safe with a
-`public/_redirects` 301**. Not a cleanup task (`docs/keyword-map.md` §8).
+Both are live WordPress URLs holding ranking signal. Assess cannibalisation — titles and
+descriptions differ (singular vs plural), so it is not acute — but **a merge is only ever safe with
+a 301**. Not a cleanup task (`docs/keyword-map.md` §8).
+
+חולון had the same pair until 2026-11-16, when the owner merged the house-key page 151
+(`/locations/שכפול-מפתח-חולון/`) into the car-key page 147 (`/locations/שכפול-מפתחות-חולון/`) —
+they were splitting `שכפול מפתחות בחולון` in Search Console. The worked pattern: add the path to
+`PRUNE_PATHS` in `scripts/pages.mjs`, delete the module, drop its links, add `public/_redirects`
+lines **and** a zone Redirect Rule (the file alone misses lowercase URLs), and give the surviving
+page the merged page's intent.
 
 The same applies to the cross-silo duplicates: `/מנעולן-רכב/` ↔ `/services/מנעולן-רכב/`, and the same
 for `מנעולן-לבית` and `קודן-לרכב`.

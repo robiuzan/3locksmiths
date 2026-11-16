@@ -132,6 +132,8 @@ const column = (heading, links, hubHref, hubLabel, extraClass) =>
 
 let rebuilt = 0;
 let skipped = 0;
+// Every route that exists after scripts/pages.mjs pruned the retired ones.
+const liveRoutes = new Set(site.pages.map((p) => p.path));
 
 for (const page of site.pages) {
   if (!/<footer/i.test(page.bodyHtml)) {
@@ -184,6 +186,17 @@ for (const page of site.pages) {
   // column. Idempotent — skips anything already present.
   const legalMenu = root.querySelector("footer .footer-bot .footer-menu ul");
   if (legalMenu) {
+    // The prepend below only ever ADDS, and content/site.json is this script's input as well as
+    // its output — so a location twin that has since left the site would stay in the strip
+    // forever. It happened on 2026-11-16: page 151 was merged into 147 and its strip link
+    // survived every rebuild, failing fix-links on all 108 pages. Drop a /locations/ link whose
+    // page no longer exists before prepending. Route-driven, like prune-chrome-links.mjs: the
+    // next retirement needs no edit here. The scraped legal links are not /locations/ paths.
+    for (const a of legalMenu.querySelectorAll("a")) {
+      const href = a.getAttribute("href") ?? "";
+      if (href.startsWith("/locations/") && !liveRoutes.has(href))
+        (a.closest("li") ?? a).remove();
+    }
     const existing = legalMenu.querySelectorAll("a").map((a) => a.getAttribute("href"));
     const prepend = infoLinks
       .filter((l) => !existing.includes(l.href))

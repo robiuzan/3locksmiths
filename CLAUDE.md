@@ -46,11 +46,15 @@ Consequences you must internalise:
 - **Phone (click-to-call):** `076-599-1266` (E.164 `+972765991266`) · **WhatsApp is still
   `+972556601006`** — the 076 line is not WhatsApp-capable, see `docs/business-facts.md` §C.5 ·
   `info@3locksmiths.co.il`.
-- **Coverage:** 25 location pages. Seven cities were withdrawn 2026-09-02 because the business no
+- **City pages target car keys:** every location page leads with `שכפול מפתח רכב ב<עיר>` in its
+  keyword, title and H1 (owner, 2026-11-16 — `docs/keyword-map.md` §2 Tier 3). Brand pages' H1s
+  read `שכפול מפתח ל<מותג>`; their titles keep `שכפול מפתח <מותג>`.
+- **Coverage:** 24 location pages (23 places — נתניה has two). Holon's house-key twin, page 151,
+  was merged into 147 with a 301 on 2026-11-16. Seven cities were withdrawn 2026-09-02 because the business no
   longer services them — see `docs/business-facts.md` §E.1. The sitewide phrase is now פריסה רחבה,
   not פריסה ארצית (§E.2), and it is still 🔶 — it is NOT in the homepage title, which §E used to say.
 - **Conversion goals, in order:** (1) phone call, (2) WhatsApp, (3) the Web3Forms lead form.
-- **Scale:** 71+ pages — 30 services, 25 locations, 7 top-level Hebrew landers, a /מדריכים/ guides
+- **Scale:** 71+ pages — 30 services, 24 locations, 7 top-level Hebrew landers, a /מדריכים/ guides
   hub + guides, an emergency cluster, 4 calculator steps, 4 legal/utility, 1 service hub, 1 homepage.
   Counts move as content ships — read `content/enriched/_manifest.json`, never assume.
 
@@ -83,8 +87,9 @@ Consequences you must internalise:
 5. **Never rename or merge a live slug** without a `public/_redirects` 301 plan. Every path in
    `content/site.json` is a live WordPress permalink holding real ranking signal — **including** the
    ones that look like typos: `/שכפול-שלט-לרכב-2/`, the `שכפול-מפתח-בנתניה` / `שכפול-מפתחות-בנתניה`
-   pair, the same pair for חולון, and the `/מנעולן-רכב/` ↔ `/services/מנעולן-רכב/` duplicates.
-   `docs/keyword-map.md` §8.
+   pair, and the `/מנעולן-רכב/` ↔ `/services/מנעולן-רכב/` duplicates. `docs/keyword-map.md` §8.
+   (The חולון pair was merged on 2026-11-16 — 151 → 147 — and is the worked example of doing it
+   right: `PRUNE_PATHS` in `scripts/pages.mjs`, `public/_redirects`, and a zone Redirect Rule.)
 6. **Do not import Tailwind's preflight or theme layer.** See §1. `app/globals.css` explains why in
    full; read the comment before touching it.
 7. **Pushing to `main` does not deploy production.** Production is Cloudflare Pages via

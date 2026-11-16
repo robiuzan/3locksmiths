@@ -76,17 +76,28 @@ Also Tier 2 on the door side: `דלת פלדלת`, `דלת ממד`, `מנעול 
 
 ### Tier 3 — local terms
 
-`שכפול מפתח ב<city>` across 25 cities: תל אביב, חיפה, ראשון לציון, פתח תקווה, נתניה (×2 slugs),
-חולון (×2 slugs), רמת גן, גבעתיים, בת ים, כפר סבא, רעננה, חדרה, קריות, אשדוד, הרצליה, רחובות,
-בני ברק, מודיעין, רמת השרון, הוד השרון, לוד, נס ציונה, ראש העין.
+`שכפול מפתח רכב ב<city>` across 24 location pages (23 places): תל אביב, חיפה, ראשון לציון,
+פתח תקווה, נתניה (×2 slugs), חולון, רמת גן, גבעתיים, בת ים, כפר סבא, רעננה, חדרה, קריות, אשדוד,
+הרצליה, רחובות, בני ברק, מודיעין, רמת השרון, הוד השרון, לוד, נס ציונה, ראש העין.
+
+> **Owner decision, 2026-11-16 — the city pages target car-key duplication.** Every location
+> page's keyword, title and H1 lead with `שכפול מפתח רכב ב<city>` (plural-slug pages — 147, 148,
+> 149, 158 — with `שכפול מפתחות רכב ב<city>`), and the car intent is carried into the CTA and the
+> headings. The keyword also renders the breadcrumb, the Service schema name and the price-table
+> question. Home-key copy on a city page stays, below the car content. Page 95 still owns the bare
+> Tier-1 `שכפול מפתח לרכב`; a city page owns only its city modifier.
+>
+> **Same day: Holon's house-key twin 151 was merged into 147** and 301'd — the two split
+> `שכפול מפתחות בחולון` (`docs/geo-observations.md` §1.2). 147 carries a short Holon home-key block.
 
 > ירושלים, באר שבע, אשקלון, בית שמש, כרמיאל, עכו and עפולה were **withdrawn 2026-09-02** — the
 > business no longer services them (`docs/business-facts.md` §E.1). All seven 301 to
 > `/אזורי-שירות/` via `public/_redirects`. Do not re-add them as keyword targets.
 
-> Note the duplicate-city slugs: `שכפול-מפתח-בנתניה` **and** `שכפול-מפתחות-בנתניה`;
-> `שכפול-מפתח-חולון` **and** `שכפול-מפתחות-חולון`. Both of each pair are live. Treat as §7 — do not
-> merge without a 301 plan.
+> Note the duplicate-city slugs: `שכפול-מפתח-בנתניה` **and** `שכפול-מפתחות-בנתניה`. Both are live.
+> Treat as §7 — do not merge without a 301 plan. (The חולון pair, `שכפול-מפתח-חולון` and
+> `שכפול-מפתחות-חולון`, was merged that way on 2026-11-16: 151 → 147, `public/_redirects` plus a
+> zone Redirect Rule.)
 >
 > **קריות is a region, not a city.** Any template that interpolates a bare `ב${city}` produces wrong
 > Hebrew for it. See §6.
@@ -120,16 +131,22 @@ The brand is therefore written **into** the title, exactly once:
 <subject> – <differentiator> | שלושה מנעולנים
 ```
 
-| Route type | Formula                                          |
-| ---------- | ------------------------------------------------ |
-| Service    | `<שירות> – <בידול קצר> \| שלושה מנעולנים`        |
-| Brand-key  | `שכפול מפתח ל<מותג> – <בידול> \| שלושה מנעולנים` |
-| Location   | `שכפול מפתח ב<עיר> – <בידול> \| שלושה מנעולנים`  |
-| Top-level  | `<נושא> – <בידול> \| שלושה מנעולנים`             |
-| Guide      | the question verbatim + ` \| שלושה מנעולנים`     |
+| Route type | Formula                                             |
+| ---------- | --------------------------------------------------- |
+| Service    | `<שירות> – <בידול קצר> \| שלושה מנעולנים`           |
+| Brand-key  | `שכפול מפתח <מותג> – <בידול> \| שלושה מנעולנים`     |
+| Location   | `שכפול מפתח רכב ב<עיר> – <בידול> \| שלושה מנעולנים` |
+| Top-level  | `<נושא> – <בידול> \| שלושה מנעולנים`                |
+| Guide      | the question verbatim + ` \| שלושה מנעולנים`        |
 
 **Rules:**
 
+- **Brand-key titles keep the search form `שכפול מפתח <מותג>`** (owner, 2026-11-16 — the H1 takes
+  the `ל` form, §4, so the page carries both). Five older titles already read `ל<מותג>` (קיה, פורד,
+  סקודה, שברולט, `לרכבי BYD`); they stay as they are.
+- **Location titles** take `שכפול מפתחות רכב ב<עיר>` on the four plural-slug pages (147, 148, 149,
+  158). Adding `רכב` costs four characters — trim the differentiator, never the keyword, to stay
+  under ~60.
 - The brand appears **exactly once**. `/אודותינו/` currently violates this —
   `אודותינו – שלושה מנעולנים, מעל 25 שנות ניסיון | שלושה מנעולנים` — and also repeats the ⛔
   25-years claim. Both must be fixed together.
@@ -149,9 +166,13 @@ The H1 is `hero.h1` in the authored module. It restates the keyword naturally an
 to the title:
 
 ```
-title: שכפול מפתח בתל אביב – מנעולן זמין בעיר | שלושה מנעולנים
-h1:    שכפול מפתח בתל אביב – שירות מנעולן מהיר ומקצועי
+title: שכפול מפתח רכב בתל אביב – מנעולן זמין בעיר | שלושה מנעולנים
+h1:    שכפול מפתח רכב בתל אביב – כמה זה עולה ואיך זה מתבצע בשטח
 ```
+
+Owner formulas, 2026-11-16: a **location** H1 leads with `שכפול מפתח רכב ב<עיר>` (plural-slug
+pages: `שכפול מפתחות רכב ב<עיר>`) and keeps its own second half; a **brand-key** H1 leads with
+`שכפול מפתח ל<מותג>` (`שכפול מפתח לטויוטה – …`) while its title keeps `שכפול מפתח <מותג>` (§3).
 
 Everything below is `<h2>`/`<h3>` with no skipped levels. `lib/enrich/render.mjs` owns that hierarchy
 — if a new block type needs a heading, give it the level its position implies.
@@ -198,7 +219,7 @@ see `docs/schema-graph.md` §5.
 
 ## 7. The expansion cap
 
-30 services × 25 locations = 750 possible cells. **Do not build them.**
+30 services × 24 locations = 720 possible cells. **Do not build them.**
 
 Order of operations:
 
@@ -221,7 +242,10 @@ Every path in `content/site.json` is a live WordPress permalink carrying real ra
 includes the ones that look like mistakes:
 
 - `/שכפול-שלט-לרכב-2/` — the `-2` is WordPress's duplicate-slug suffix.
-- `שכפול-מפתח-בנתניה` vs `שכפול-מפתחות-בנתניה`, and the same pair for חולון.
+- `שכפול-מפתח-בנתניה` vs `שכפול-מפתחות-בנתניה`. (The same pair for חולון was merged with a 301 on
+  2026-11-16 — `/locations/שכפול-מפתח-חולון/` → `/locations/שכפול-מפתחות-חולון/` — which is the
+  model for any future merge: prune in `scripts/pages.mjs`, `public/_redirects`, a zone Redirect
+  Rule, and the target page given the merged page's intent.)
 - The `/מנעולן-רכב/` ↔ `/services/מנעולן-רכב/` duplicates.
 
 Renaming or merging any of them **without a `public/_redirects` 301 discards the signal that URL

@@ -588,7 +588,7 @@ between figures, slimmer limbs), so adopting it is a brand decision, not a free 
 
 | Fact                | Value                                                        | Status                      |
 | ------------------- | ------------------------------------------------------------ | --------------------------- |
-| Service list        | 30 service pages + 25 location pages                         | ✅ (in `content/site.json`) |
+| Service list        | 30 service pages + 24 location pages                         | ✅ (in `content/site.json`) |
 | Price ranges        | four rows in `content/enriched/_prices.mjs` (2026-11-04)     | 🔶 ranges — §D.1            |
 | `priceRange`        | `₪₪`                                                         | ✅ manifest                 |
 | Warranty ("אחריות") | on the work and the coding, **no fixed term**                | ✅ owner 2026-11-04 — §D.2  |
@@ -1300,7 +1300,7 @@ The price gate learned the new bands the same day: `scripts/check-prices.mjs` **
 | -------------------- | ---------------------------------------------------------------- | ----------------- |
 | `schema.areaServed`  | `null` in the manifest — but **synthesised** at build, see below | ⚠️ was mis-stated |
 | Claimed coverage     | "פריסה רחבה" — 56 pages; **not** the homepage title, see below   | 🔶                |
-| Location pages       | 25 cities/regions under `/locations/`                            | ✅ (routes exist) |
+| Location pages       | 24 pages (23 cities/regions) under `/locations/` — §E.3          | ✅ (routes exist) |
 | Withdrawn cities     | 7, on 2026-09-02 — see §E.1                                      | ✅ owner          |
 | Named neighbourhoods | e.g. דיזנגוף, רוטשילד, פלורנטין, רמת אביב                        | 🔶                |
 
@@ -1394,6 +1394,23 @@ reworded claim silently reports zero**, which is how §D.4 happened.
 
 Still open for the owner: is even "רחבה" right, and should the five pages that carry a coverage
 phrase in their `<title>` or meta description carry one at all?
+
+### E.3 Holon's two pages merged into one — ✅ OWNER, 2026-11-16
+
+Not a coverage change: חולון is still served. Page 151 (`/locations/שכפול-מפתח-חולון/`, the
+house-key page) was deleted and 301'd to page 147 (`/locations/שכפול-מפתחות-חולון/`), on the
+owner's instruction the same day every city page was refocused on `שכפול מפתח רכב`. The two pages
+had split one query in Search Console (`docs/geo-observations.md` §1.2).
+
+- 147 took over a short home-key block from 151 — wording the owner had already approved on
+  2026-11-09 (§D.16), not new claims.
+- Location pages: 24, covering 23 places (נתניה keeps two). `areaServed` is unchanged.
+- The 301 needs the same zone Redirect Rule treatment as §E.1.1 — `public/_redirects` only catches
+  uppercase requests. **Created 2026-11-16** on the owner's instruction, appended to the zone's
+  redirect ruleset (version 4, rule `c40c26029ce6487388954595ba4018df`, ref `holon_151_to_147`,
+  query string kept), and verified live: lowercase and uppercase, with and without the slash, one
+  301 to 147. The rule text is in `public/_redirects` under "MERGED TWIN". Deployed the same day,
+  Pages deployment `b3f3c49b`.
 
 ---
 

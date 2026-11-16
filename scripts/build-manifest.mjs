@@ -276,9 +276,10 @@ if (twinEdges) console.log(`twins: linked ${twinEdges} duplicate-intent edge(s)`
 // Built from `rows` (pages that exist), never from the BRANDS / CITIES literals above: CITIES
 // still lists withdrawn cities, and a withdrawn page must drop out of 58 hubs by itself.
 //
-// One entry per city. נתניה and חולון each have two live permalinks (docs/keyword-map.md §8); the
-// hub lists the one whose copy is about car keys — 147 for חולון (151 is the home/door page,
-// 151.mjs:1) and 140 for נתניה. The other twin keeps its inbound links from the footer strip.
+// One entry per city. נתניה has two live permalinks (docs/keyword-map.md §8); the hub lists 140,
+// and 149 keeps its inbound links from the footer strip. חולון had two as well until 2026-11-16,
+// when the house-key twin 151 was merged into 147 and 301'd (scripts/pages.mjs PRUNE_PATHS) — the
+// חולון pick is kept so a re-scrape that ever brings 151 back cannot silently take the hub slot.
 const FAMILY_CITY_PICK = { נתניה: 140, חולון: 147 };
 // Code-point order, never Intl or localeCompare: the CI byte-check runs on another machine. BYD is
 // filed under its Hebrew reading so it sits with the ב brands rather than before all of them.

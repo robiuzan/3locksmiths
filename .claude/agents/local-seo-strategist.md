@@ -56,9 +56,11 @@ audit the gaps.
    template, which is why it reads correctly — **protect that**. Area typing is fixed: `קריות` sets
    `areaKind: "region"` and ships as `AdministrativeArea` (2026-11-04). A new region needs the same
    field.
-6. **Duplicate-city slugs.** `שכפול-מפתח-בנתניה` **and** `שכפול-מפתחות-בנתניה`; `שכפול-מפתח-חולון`
-   **and** `שכפול-מפתחות-חולון`. Both of each pair are live WordPress URLs. Assess cannibalisation —
-   but a merge is only ever safe with a `public/_redirects` 301.
+6. **Duplicate-city slugs.** `שכפול-מפתח-בנתניה` **and** `שכפול-מפתחות-בנתניה` — both live
+   WordPress URLs. Assess cannibalisation — but a merge is only ever safe with a 301. The חולון pair
+   was merged on 2026-11-16 (151 → 147: `PRUNE_PATHS`, `public/_redirects`, a zone Redirect Rule,
+   and 147 given 151's home-key intent) — follow that pattern. City pages target
+   `שכפול מפתח רכב ב<עיר>` since the same day (`docs/keyword-map.md` §2 Tier 3).
 7. **The matrix and the cap.** 55 service and brand pages × 25 cities = 1,375 cells. Only
    `שכפול מפתח × city` is expressed. Assess which cells have genuine demand, then apply the
    `docs/keyword-map.md` §7 cap. Page 95 exists; the binding constraint now is that most brand pages

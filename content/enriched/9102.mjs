@@ -368,8 +368,8 @@ export default {
       { label: "דלת ממד", href: "/services/דלת-ממד/" },
     ],
     locations: [
-      { label: "שכפול מפתח בתל אביב", href: "/locations/שכפול-מפתח-תל-אביב/" },
-      { label: "שכפול מפתחות בחולון", href: "/locations/שכפול-מפתחות-חולון/" },
+      { label: "שכפול מפתח רכב בתל אביב", href: "/locations/שכפול-מפתח-תל-אביב/" },
+      { label: "שכפול מפתחות רכב בחולון", href: "/locations/שכפול-מפתחות-חולון/" },
     ],
   },
   cta: {

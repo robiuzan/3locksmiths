@@ -357,8 +357,8 @@ export default {
       { label: "מולטילוק", href: "/services/מולטילוק/" },
     ],
     locations: [
-      { label: "שכפול מפתח בתל אביב", href: "/locations/שכפול-מפתח-תל-אביב/" },
-      { label: "שכפול מפתח בחיפה", href: "/locations/שכפול-מפתח-חיפה/" },
+      { label: "שכפול מפתח רכב בתל אביב", href: "/locations/שכפול-מפתח-תל-אביב/" },
+      { label: "שכפול מפתח רכב בחיפה", href: "/locations/שכפול-מפתח-חיפה/" },
     ],
   },
   cta: {

@@ -1,6 +1,6 @@
 {
   "referenceId": 95,
-  "count": 99,
+  "count": 98,
   "family": {
     "parent": 95,
     "brands": [
@@ -247,10 +247,6 @@
     "150": {
       "path": "/locations/%d7%a9%d7%9b%d7%a4%d7%95%d7%9c-%d7%9e%d7%a4%d7%aa%d7%97-%d7%a8%d7%90%d7%a9%d7%95%d7%9f-%d7%9c%d7%a6%d7%99%d7%95%d7%9f/",
       "title": "שכפול מפתח בראשון לציון"
-    },
-    "151": {
-      "path": "/locations/%d7%a9%d7%9b%d7%a4%d7%95%d7%9c-%d7%9e%d7%a4%d7%aa%d7%97-%d7%97%d7%95%d7%9c%d7%95%d7%9f/",
-      "title": "שכפול מפתח בחולון"
     },
     "153": {
       "path": "/locations/%d7%a9%d7%9b%d7%a4%d7%95%d7%9c-%d7%9e%d7%a4%d7%aa%d7%97-%d7%a8%d7%9e%d7%aa-%d7%92%d7%9f/",
@@ -1247,7 +1243,7 @@
         148,
         149,
         150,
-        151
+        153
       ],
       "inFamily": true
     },
@@ -1269,8 +1265,8 @@
         148,
         149,
         150,
-        151,
-        153
+        153,
+        154
       ],
       "inFamily": true
     },
@@ -1291,9 +1287,9 @@
       "relatedLocations": [
         149,
         150,
-        151,
         153,
-        154
+        154,
+        158
       ],
       "inFamily": true
     },
@@ -1313,10 +1309,10 @@
       ],
       "relatedLocations": [
         150,
-        151,
         153,
         154,
-        158
+        158,
+        9601
       ],
       "inFamily": true
     },
@@ -1328,29 +1324,6 @@
       "path": "/locations/%d7%a9%d7%9b%d7%a4%d7%95%d7%9c-%d7%9e%d7%a4%d7%aa%d7%97-%d7%a8%d7%90%d7%a9%d7%95%d7%9f-%d7%9c%d7%a6%d7%99%d7%95%d7%9f/",
       "canonical": "https://3locksmiths.co.il/locations/%d7%a9%d7%9b%d7%a4%d7%95%d7%9c-%d7%9e%d7%a4%d7%aa%d7%97-%d7%a8%d7%90%d7%a9%d7%95%d7%9f-%d7%9c%d7%a6%d7%99%d7%95%d7%9f/",
       "city": "ראשון לציון",
-      "relatedServices": [
-        95,
-        9301,
-        9302,
-        9304
-      ],
-      "relatedLocations": [
-        151,
-        153,
-        154,
-        158,
-        9601
-      ],
-      "inFamily": true
-    },
-    {
-      "id": 151,
-      "kind": "location",
-      "title": "שכפול מפתח בחולון",
-      "keyword": "שכפול מפתח בחולון",
-      "path": "/locations/%d7%a9%d7%9b%d7%a4%d7%95%d7%9c-%d7%9e%d7%a4%d7%aa%d7%97-%d7%97%d7%95%d7%9c%d7%95%d7%9f/",
-      "canonical": "https://3locksmiths.co.il/locations/%d7%a9%d7%9b%d7%a4%d7%95%d7%9c-%d7%9e%d7%a4%d7%aa%d7%97-%d7%97%d7%95%d7%9c%d7%95%d7%9f/",
-      "city": "חולון",
       "relatedServices": [
         95,
         9301,
