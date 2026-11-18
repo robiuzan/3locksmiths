@@ -96,6 +96,15 @@ function ctaSection(el) {
 /** Every route the site generates, decoded and without its trailing slash ("" for the front page). */
 const routes = new Set(site.pages.map((p) => p.segments.join("/")));
 
+/**
+ * Route key → the page's stored `path`: lowercase-hex percent-encoded, trailing slash. This is the
+ * ONE spelling the sitemap, every canonical and og:url already use, so every internal href is
+ * written as exactly this string. Never hand a browser raw Hebrew (`/מנעולן-לבית/`): it percent-
+ * encodes it in UPPERCASE hex (`%D7%9E…`), which Cloudflare Pages serves as a second, separate
+ * URL from the lowercase one the sitemap lists (2026-11-17 crawl: ~800 such links).
+ */
+const pathByKey = new Map(site.pages.map((p) => [p.segments.join("/"), p.path]));
+
 const decode = (s) => {
   try {
     return decodeURIComponent(s);
@@ -181,7 +190,8 @@ for (const page of site.pages) {
 
     const target = REMAP.get("/" + key);
     if (target) {
-      a.setAttribute("href", target + suffix);
+      // REMAP targets are written as readable Hebrew; store the lowercase-encoded route path.
+      a.setAttribute("href", (pathByKey.get(routeOf(target).key) ?? target) + suffix);
       remapped++;
       changed = true;
       continue;
@@ -199,9 +209,11 @@ for (const page of site.pages) {
       continue;
     }
 
-    // Normalize to the trailing-slash form the static export actually writes.
-    const canonical = (key ? `/${key}/` : "/") + suffix;
-    if (href !== canonical && decode(href) !== canonical) {
+    // Normalize to the form the sitemap and canonicals use: trailing slash AND lowercase-hex
+    // percent-encoding. The comparison is against the encoded string itself: the old
+    // `decode(href) !== canonical` escape hatch let raw-Hebrew and UPPERCASE-hex hrefs through.
+    const canonical = pathByKey.get(key) + suffix;
+    if (href !== canonical) {
       a.setAttribute("href", canonical);
       slashed++;
       changed = true;
