@@ -36,20 +36,22 @@ for the Business Profile APIs. **0** means not yet.
    - Publish it to **Production**. A Testing app's refresh token dies after 7 days.
    - Keep the manager account listed under _Test users_ too. In 2026 some apps with this scope
      were reported to block non-test users with "access_denied".
-   - Create an OAuth client of type _Web application_.
+   - Create an OAuth client of type _Desktop app_ (it allows the loopback sign-in in step 4).
    - Save the client id and secret in `Sys Admin/secrets/.env` as `GBP_CLIENT_ID` and
      `GBP_CLIENT_SECRET`.
 3. **Cloudflare** (owner): create an API token with _Workers Scripts: Edit_, _Workers KV
    Storage: Edit_ and, for the `3locksmiths.co.il` zone, _Workers Routes: Edit_. Save it as
    `CF_WORKERS_TOKEN` in `Sys Admin/secrets/.env`. Then run
    `npx wrangler kv namespace create REVIEWS` and put the id in `wrangler.toml`.
-4. **Refresh token**: the manager account signs in once through the OAuth consent, run with a
-   session. Save the refresh token as `GBP_REFRESH_TOKEN` in `Sys Admin/secrets/.env`, never here.
+4. **Refresh token and ids** — one command, `node workers/reviews/oauth-consent.mjs`: the
+   manager account signs in once in the browser; the script saves `GBP_REFRESH_TOKEN` in
+   `Sys Admin/secrets/.env` (never here, never on screen) and prints the account and location
+   ids for step 6.
 5. **Secrets into the Worker**, each read from stdin and never typed on the command line:
    - `npx wrangler secret put GOOGLE_CLIENT_ID`;
    - the same for `GOOGLE_CLIENT_SECRET` and `GOOGLE_REFRESH_TOKEN`;
    - optionally `NTFY_TOPIC`, the same topic the weekly reminder uses.
-6. **Account and location ids**: resolve them once, with the access token:
+6. **Account and location ids** (printed by step 4; by hand, with an access token):
    - `GET https://mybusinessaccountmanagement.googleapis.com/v1/accounts`;
    - then `GET https://mybusinessbusinessinformation.googleapis.com/v1/accounts/{id}/locations?readMask=name,title`.
 
@@ -76,7 +78,13 @@ for the Business Profile APIs. **0** means not yet.
 
 ## The rules it enforces (shape.mjs `decide`)
 
-- **Shows** every review in Google's newest-update order, low ratings included. Never filtered.
+- **Shows** reviews in Google's newest-update order, low ratings included — never filtered by
+  stars. Only reviews whose shown date is more than `minAgeMonths` (3) calendar months ago
+  (owner, 2026-12-14; published by the site in `/assets/reputation.json`). None old enough →
+  `unavailable`, and the band keeps only its summary card.
+- **Photos**: the cron fetches each reviewer's photo from Google's user-content CDN at 80 px and
+  stores it as a data: URI (≤ 16 KB; JPEG/PNG/WebP only). The visitor's browser never contacts
+  Google; a failed photo shows the reviewer's initial instead.
 - **Withholds everything** when any of these holds:
   - more than `tolerance` (10) reviews are newer than the owner's latest confirmed read in
     `content/enriched/_reputation.mjs`, as published by the site at `/assets/reputation.json`;

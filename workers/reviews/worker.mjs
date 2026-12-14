@@ -10,7 +10,7 @@
  * WHAT IT DOES
  *   scheduled (every 6 h): refresh a Google OAuth access token from the stored refresh token, page
  *     through Business Profile API v4 reviews.list (newest update first), shape the result
- *     (shape.mjs) and keep ONE KV entry with a 24-hour expiry — well inside the 30 days Google's
+ *     (shape.mjs), fetch each reviewer's photo as a small data: URI, and keep ONE KV entry with a 24-hour expiry — well inside the 30 days Google's
  *     Business Profile API policies allow, and never in git. Also copies production's
  *     /assets/reputation.json (the owner's confirmed count) into KV. On any failure it pushes a
  *     content-free ntfy message and leaves the previous entry to expire: the slider then hides.
@@ -23,12 +23,37 @@
  * KV binding: REVIEWS — keys "reviews:v1" (24 h), "ledger:v1" (7 d), "mode" (no expiry; "on" shows,
  *   anything else or missing withholds — set with `wrangler kv key put mode on`).
  */
-import { decide, shapeReviews } from "./shape.mjs";
+import { MAX_PHOTO_URI, PHOTO_URI, decide, shapeReviews } from "./shape.mjs";
 
 const KEY = "reviews:v1";
 const LEDGER = "ledger:v1";
 const MODE = "mode";
 const MAX_PAGES = 10;
+const MAX_PHOTOS = 30; // subrequest budget: token + ledger + ≤ 10 list pages + photos < 50
+const PHOTO_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
+
+/**
+ * A reviewer's photo as a data: URI, or null. Fetched here, at sync time, so the visitor's browser
+ * never contacts Google; a failure only costs that card its photo (it shows the initial instead).
+ */
+async function photoUri(url) {
+  if (!url) return null;
+  try {
+    const res = await fetch(url, {
+      headers: { Accept: "image/webp,image/jpeg,image/png" },
+    });
+    const type = (res.headers.get("Content-Type") ?? "").split(";")[0].trim();
+    if (!res.ok || !PHOTO_TYPES.has(type)) return null;
+    const bytes = new Uint8Array(await res.arrayBuffer());
+    if (!bytes.length || bytes.length > 11000) return null;
+    let bin = "";
+    for (const b of bytes) bin += String.fromCharCode(b);
+    const uri = `data:${type};base64,${btoa(bin)}`;
+    return uri.length <= MAX_PHOTO_URI && PHOTO_URI.test(uri) ? uri : null;
+  } catch {
+    return null;
+  }
+}
 
 const HEADERS = {
   "Content-Type": "application/json; charset=utf-8",
@@ -110,6 +135,10 @@ async function sync(env) {
     const token = await accessToken(env);
     const shaped = shapeReviews(await listReviews(env, token));
     if (!shaped.ok) throw new Error(`shape: ${shaped.reason}`);
+    for (const [i, r] of shaped.data.reviews.entries()) {
+      r.photo = i < MAX_PHOTOS ? await photoUri(r.photoUrl) : null;
+      delete r.photoUrl;
+    }
     const entry = { fetchedAt: new Date().toISOString(), ...shaped.data };
     await env.REVIEWS.put(KEY, JSON.stringify(entry), { expirationTtl: 24 * 3600 });
     console.log(`sync ok: ${entry.reviews.length} reviews`);

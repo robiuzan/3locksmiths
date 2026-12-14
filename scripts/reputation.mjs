@@ -8,8 +8,8 @@
  *     "write a review" ask except on the calm pages;
  *   · the homepage — after the hero call button (`.home-hero-left > a.btn-link`);
  *   · /contact/ — after the <p> holding its call button (`p > a.btn-link.btn-green`);
- *   · the 80 service + city pages — a `.live-reviews-band` live region between </main> and
- *     <footer>, so a weekly count change never re-dates their sitemap entries.
+ *   · every page but the calm and legal ones (owner, 2026-12-14) — a `.live-reviews-band` live
+ *     region between </main> and <footer>, so a count change never re-dates their sitemap entries.
  *
  * Anchors are structural, never data-cta: fix-links.mjs adds data-cta AFTER this pass, so a
  * fresh `npm run snapshot` body does not carry it yet.
@@ -141,7 +141,10 @@ for (const page of site.pages) {
     const footer = root.querySelectorAll("footer").filter((f) => !f.closest("main"));
     if (footer.length !== 1)
       fail(`${where}: expected one top-level <footer>, found ${footer.length}.`);
-    footer[0].insertAdjacentHTML("beforebegin", blockHtml(register, links, "band"));
+    footer[0].insertAdjacentHTML(
+      "beforebegin",
+      blockHtml(register, links, "band", { ask }),
+    );
     counts.band++;
   }
 
@@ -178,6 +181,7 @@ writeFileSync(
       genuine: read?.dashboard?.total ?? 0,
       asOf: read?.date ?? null,
       tolerance: register.live?.tolerance ?? 0,
+      minAgeMonths: register.live?.minAgeMonths ?? 3,
       cap: register.live?.cap ?? 0,
     },
     null,

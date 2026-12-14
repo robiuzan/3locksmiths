@@ -68,7 +68,10 @@ if (read && /^\d{4}-\d{2}-\d{2}$/.test(read.date)) {
   if (age < 0) problems.push(`register: the newest read (${read.date}) is in the future`);
   else if (open && age > STALE_DAYS) {
     const msg = `the newest dashboard read is ${age} days old (> ${STALE_DAYS}) — ask the owner for this week's count and average`;
-    (LAPSED_OK ? warnings : problems).push(msg);
+    // Live mode: the Worker refreshes the count and average from the Business Profile API on
+    // every page view, so the static figure is only the dated no-JS fallback (owner 2026-10-13:
+    // "read automatically, no weekly message"). Its staleness is a warning, not a stop.
+    (LAPSED_OK || liveOn(register) ? warnings : problems).push(msg);
   } else if (open && age > WARN_DAYS)
     warnings.push(
       `the newest dashboard read is ${age} days old — the weekly check is due`,
@@ -110,7 +113,7 @@ const expectText = open
     }
   : null;
 
-function checkBlock(el, where, label, { ask }) {
+function checkBlock(el, where, label, { ask, count = expectText?.count }) {
   const txt = el.textContent.replace(/\s+/g, " ");
   if (!el.hasAttribute("data-nosnippet"))
     problems.push(`${where}: ${label} lacks data-nosnippet`);
@@ -119,8 +122,7 @@ function checkBlock(el, where, label, { ask }) {
     const r = el.querySelector(".live-reviews__rating")?.textContent;
     if (r !== expectText.rating)
       problems.push(`${where}: ${label} rating "${r}" ≠ register ${expectText.rating}`);
-    if (!txt.includes(expectText.count))
-      problems.push(`${where}: ${label} does not say "${expectText.count}"`);
+    if (!txt.includes(count)) problems.push(`${where}: ${label} does not say "${count}"`);
     if (el.querySelector("time")?.getAttribute("datetime") !== expectText.date)
       problems.push(`${where}: ${label} date ≠ register ${expectText.date}`);
     const readLinks = el
@@ -180,6 +182,7 @@ function checkSlider(band, where) {
         ".live-reviews-card__name",
         ".live-reviews-card__text",
         ".live-reviews-card__date",
+        ".live-reviews-card__initial",
       ]) {
         const el = tpl.querySelector(slot);
         if (!el) problems.push(`${where}: the card template lacks ${slot}`);
@@ -187,7 +190,7 @@ function checkSlider(band, where) {
           problems.push(`${where}: ${slot} must ship empty`);
       }
     }
-    if (sl.querySelectorAll("button").length !== 2)
+    if (sl.querySelectorAll(".live-reviews-slider__btn").length !== 2)
       problems.push(`${where}: the slider needs exactly two arrow buttons`);
   }
 }
@@ -219,11 +222,32 @@ function checkLiveFiles() {
       if (js.includes(banned)) problems.push(`public/assets/reviews.js uses ${banned}`);
     }
     for (const m of js.matchAll(/setAttribute\(\s*"([^"]+)"/g)) {
-      if (!["data-stars", "datetime", "dir", "data-reviews-init"].includes(m[1]))
+      // src: a reviewer photo, only ever a validated data:image URI (never a network URL);
+      // title: the card's full date under its relative one; aria-expanded: the read-more toggle.
+      if (
+        ![
+          "data-stars",
+          "datetime",
+          "dir",
+          "data-reviews-init",
+          "src",
+          "title",
+          "aria-expanded",
+        ].includes(m[1])
+      )
         problems.push(
           `public/assets/reviews.js sets the attribute "${m[1]}", which is not on the allowlist`,
         );
     }
+    if (
+      /setAttribute\(\s*"src"/.test(js) &&
+      !js.includes(
+        "var PHOTO = /^data:image\\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/;",
+      )
+    )
+      problems.push(
+        "public/assets/reviews.js sets src but no longer carries the strict data:image PHOTO check",
+      );
     if (/setAttribute\(\s*[^"\s]/.test(js))
       problems.push("public/assets/reviews.js sets an attribute by a computed name");
     for (const m of js.matchAll(/["'](\/[a-z][^"']*|https?:\/\/[^"']+)["']/gi)) {
@@ -248,7 +272,8 @@ function checkLiveFiles() {
       l.open !== open ||
       l.live !== live ||
       l.genuine !== (read?.dashboard?.total ?? 0) ||
-      l.asOf !== (read?.date ?? null)
+      l.asOf !== (read?.date ?? null) ||
+      l.minAgeMonths !== (register.live?.minAgeMonths ?? 3)
     )
       problems.push(
         "public/assets/reputation.json disagrees with the register — run npm run enrich",
@@ -288,7 +313,10 @@ for (const page of site.pages) {
       problems.push(`${where}: the band must sit between </main> and <footer>`);
     if (!b.hasAttribute("data-lm-ignore"))
       problems.push(`${where}: the band must be data-lm-ignore`);
-    checkBlock(b, where, "band", { ask: false });
+    const bandCount = register.ui.bandCount
+      ? register.ui.bandCount.replace("{count}", String(read.dashboard.total))
+      : undefined;
+    checkBlock(b, where, "band", { ask, count: bandCount });
     checkSlider(b, where);
     tally.band++;
   }

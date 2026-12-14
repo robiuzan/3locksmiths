@@ -9,12 +9,42 @@
  *   · at most `tolerance` (10) reviews newer than the owner's latest confirmed read may be shown —
  *     above that, the whole slider is withheld until the next confirmed read;
  *   · only the original text — Google's machine translation is cut, never shown;
- *   · no reviewer photos (the visitor's browser never contacts Google), no review schema.
+ *   · no review schema.
+ * Owner decisions 2026-12-14:
+ *   · only reviews whose shown date (the last update) is more than `minAgeMonths` (3) calendar
+ *     months ago, Israel time — published by the site in /assets/reputation.json;
+ *   · reviewer photos — fetched by the Worker at sync time and served inside the JSON as small
+ *     data: URIs, so the visitor's browser still never contacts Google.
  */
 
 const STARS = { ONE: 1, TWO: 2, THREE: 3, FOUR: 4, FIVE: 5 };
 const MAX_TEXT = 5000;
 const MAX_NAME = 120;
+/** A reviewer photo as the page may receive it: a small base64 image, nothing else. */
+export const PHOTO_URI = /^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/;
+export const MAX_PHOTO_URI = 16000;
+const PHOTO_HOST = /^https:\/\/lh[3-6]\.googleusercontent\.com\//;
+
+/**
+ * The URL the Worker fetches for a reviewer's photo, resized by Google to 80 px — or null when
+ * the API gave no photo, or one on any host but Google's user-content CDN.
+ */
+export function photoFetchUrl(url) {
+  if (typeof url !== "string" || !PHOTO_HOST.test(url)) return null;
+  const base = url.replace(/=[^/=]*$/, "");
+  return `${base}=s80-c`;
+}
+
+/** The Israel date `months` calendar months before `iso` (yyyy-mm-dd), day clamped to the month. */
+export function monthsBefore(iso, months) {
+  const [y, m, d] = iso.split("-").map(Number);
+  const total = y * 12 + (m - 1) - months;
+  const ty = Math.floor(total / 12);
+  const tm = total - ty * 12;
+  const last = new Date(Date.UTC(ty, tm + 1, 0)).getUTCDate();
+  const pad = (n) => String(n).padStart(2, "0");
+  return `${ty}-${pad(tm + 1)}-${pad(Math.min(d, last))}`;
+}
 
 const ISRAEL = new Intl.DateTimeFormat("en-GB", {
   timeZone: "Asia/Jerusalem",
@@ -103,6 +133,7 @@ export function shapeReviews(raw) {
       text,
       dir: text ? textDir(text) : "rtl",
       created: created.iso,
+      photoUrl: anon ? null : photoFetchUrl(r.reviewer?.profilePhotoUrl),
       updateTime: String(r.updateTime ?? r.createTime),
     });
   }
@@ -132,6 +163,12 @@ export function decide({ stored, ledger, mode, now }) {
   const unconfirmed = stored.reviews.filter((r) => r.created > asOf).length;
   if (unconfirmed > Number(ledger.tolerance ?? 0))
     return { v: 1, state: "withheld", reason: "unconfirmed" };
+  // Owner 2026-12-14: only reviews whose shown date is more than minAgeMonths ago. A ledger
+  // without the field falls back to 3 — the stricter reading, never "show everything".
+  const minAge = Number.isInteger(ledger.minAgeMonths) ? ledger.minAgeMonths : 3;
+  const cutoff = monthsBefore(israelDate(now).iso, minAge);
+  const old = stored.reviews.filter((r) => r.datetime < cutoff);
+  if (!old.length) return { v: 1, state: "unavailable", reason: "none-old-enough" };
   const fetched = israelDate(stored.fetchedAt);
   const cap = Math.max(1, Math.min(20, Number(ledger.cap) || 10));
   return {
@@ -142,7 +179,7 @@ export function decide({ stored, ledger, mode, now }) {
     asOf: fetched.iso,
     asOfText: fetched.text,
     // An explicit allowlist: nothing else stored with a review can reach the page.
-    reviews: stored.reviews.slice(0, cap).map((r) => ({
+    reviews: old.slice(0, cap).map((r) => ({
       anon: r.anon,
       name: r.name,
       stars: r.stars,
@@ -151,6 +188,12 @@ export function decide({ stored, ledger, mode, now }) {
       edited: r.edited,
       text: r.text,
       dir: r.dir,
+      photo:
+        typeof r.photo === "string" &&
+        r.photo.length <= MAX_PHOTO_URI &&
+        PHOTO_URI.test(r.photo)
+          ? r.photo
+          : null,
     })),
   };
 }

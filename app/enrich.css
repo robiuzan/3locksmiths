@@ -1142,37 +1142,176 @@ body .live-reviews--contact {
 body .live-reviews--contact .live-reviews__asof {
   color: #34445b;
 }
-/* the band on the service + city pages, between the content and the footer */
+/* ---- the reviews band (owner 2026-12-14: modelled on the Elfsight Google-reviews widget) ------
+   Every page but the legal, emergency and calculator ones, between the content and the footer.
+   A summary card (G + label, big rating, star row, count, "write a review" pill) that is always
+   there, and — in live mode — the review cards below it, filled by public/assets/reviews.js.
+   Desktop: up to 4 cards in a row, round arrows on the track's edges. Phone: the summary stacks
+   and centres, one card at a time, dots under it. Gold stars carry a dark outline so the rating
+   graphic keeps 3:1 against the grey card (WCAG 1.4.11); the number is always text too. */
 body .live-reviews-band {
-  padding-block: 24px;
-  background: #f0f8ff;
+  padding-block: 40px;
+  background: #fff;
+  color: #202124;
+}
+body .live-reviews-band__title {
+  margin: 0 0 24px;
+  color: #011532;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
 }
 body .live-reviews--band {
-  justify-content: center;
-  color: #011532;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  padding: 24px;
+  border-radius: 12px;
+  background: #f4f5f7;
+  color: #202124;
 }
-body .live-reviews--band .live-reviews__asof {
-  color: #34445b;
+body .live-reviews__summary {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+body .live-reviews__brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+body .live-reviews__g {
+  flex: none;
+  inline-size: 24px;
+  block-size: 24px;
+}
+body .live-reviews__score {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin: 0;
+}
+body .live-reviews--band .live-reviews__rating {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+}
+body .live-reviews--band .live-reviews__count,
+body .live-reviews__meta {
+  color: #5f6368;
+  font-size: 13px;
+}
+body .live-reviews__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 6px;
+  margin: 0;
+}
+body .live-reviews__meta .live-reviews__link {
+  min-block-size: 24px;
+  color: #0b57d0;
+  font-weight: 400;
+}
+body .live-reviews--band .live-reviews__btn {
+  justify-content: center;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: #0b57d0;
+  color: #fff;
+  font-size: 15px;
+  text-decoration: none;
+}
+body .live-reviews--band .live-reviews__btn:hover,
+body .live-reviews--band .live-reviews__btn:focus-visible {
+  background: #0842a0;
+  color: #fff;
+}
+body .live-reviews--band .live-reviews__btn:focus-visible {
+  outline: 3px solid #011532;
+}
+
+/* the star row: a grey row, and a gold copy clipped from the start edge to the rating */
+body .live-stars {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  line-height: 0;
+}
+body .live-stars__row {
+  display: inline-flex;
+}
+body .live-stars svg {
+  flex: none;
+  inline-size: 20px;
+  block-size: 20px;
+  fill: #dadce0;
+  stroke: #80868b;
+  stroke-width: 0.6;
+}
+body .live-stars--summary svg {
+  inline-size: 24px;
+  block-size: 24px;
+}
+body .live-stars__fill {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  overflow: hidden;
+  inline-size: 100%;
+}
+body .live-stars .live-stars__fill svg {
+  fill: #fbbc04;
+  stroke: #a15c00;
+}
+body .live-stars[data-stars="4.5"] .live-stars__fill {
+  inline-size: 90%;
+}
+body .live-stars[data-stars="4"] .live-stars__fill {
+  inline-size: 80%;
+}
+body .live-stars[data-stars="3.5"] .live-stars__fill {
+  inline-size: 70%;
+}
+body .live-stars[data-stars="3"] .live-stars__fill {
+  inline-size: 60%;
+}
+body .live-stars[data-stars="2.5"] .live-stars__fill {
+  inline-size: 50%;
+}
+body .live-stars[data-stars="2"] .live-stars__fill {
+  inline-size: 40%;
+}
+body .live-stars[data-stars="1.5"] .live-stars__fill {
+  inline-size: 30%;
+}
+body .live-stars[data-stars="1"] .live-stars__fill {
+  inline-size: 20%;
 }
 html[data-live="off"] body .live-reviews,
 html[data-live="off"] body .live-reviews-band {
   display: none;
 }
 
-/* ---- the reviews slider (live mode, plan §3.4 State C) ----------------------------------------
+/* ---- the review cards (live mode, plan §3.4 State C) -----------------------------------------
    Shell rendered by scripts/reputation.mjs inside .live-reviews-band, filled by
    public/assets/reviews.js from /api/reviews. Native scroll-snap — it follows dir="rtl" by itself,
    swipes with no JS, and needs no carousel library (never the theme's owl: rtl.css forces it LTR).
-   Arrows are real buttons ≥ 44 px; no autoplay. Long reviews are shown in full, never clamped —
-   there is no per-review link to read the rest. Cards copy the .live-updates tokens. */
+   Arrows are real buttons ≥ 44 px; no autoplay. Long texts are clamped to 4 lines with a
+   "read more" button that opens the card in place. */
 body .live-reviews-slider {
   margin-block-start: 20px;
 }
-body .live-reviews-slider__notice {
-  margin: 0 0 12px;
-  color: #34445b;
-  font-size: 14px;
-  text-align: center;
+body .live-reviews-slider__viewport {
+  position: relative;
 }
 body .live-reviews-slider__track {
   /* position: relative makes the track the containing block of each card's absolutely-positioned
@@ -1183,13 +1322,20 @@ body .live-reviews-slider__track {
   align-items: stretch;
   gap: 16px;
   margin: 0;
-  padding-block: 4px 12px;
-  padding-inline: 2px;
+  padding: 0;
   list-style: none;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+/* one card opened by "read more" grows alone; the others keep their own height */
+body .live-reviews-slider__track:has(.is-open) {
+  align-items: flex-start;
+}
+body .live-reviews-slider__track::-webkit-scrollbar {
+  display: none;
 }
 body .live-reviews-slider__track:focus-visible {
   outline: 3px solid #011532;
@@ -1197,75 +1343,248 @@ body .live-reviews-slider__track:focus-visible {
 }
 body .live-reviews-card {
   position: relative;
-  flex: 0 0 min(320px, 85%);
+  display: flex;
+  flex: 0 0 100%;
+  flex-direction: column;
+  align-items: flex-start;
   scroll-snap-align: start;
   padding: 20px;
-  border-radius: 16px;
-  background: #fff;
-  box-shadow: 0 4px 16px rgba(1, 21, 50, 0.08);
-  color: #011532;
+  border-radius: 12px;
+  background: #f4f5f7;
+  color: #202124;
   text-align: start;
 }
-body .live-reviews-card__head {
-  margin: 0 0 4px;
+@media (min-width: 600px) {
+  body .live-reviews-card {
+    flex-basis: calc((100% - 16px) / 2);
+  }
+}
+@media (min-width: 900px) {
+  body .live-reviews-card {
+    flex-basis: calc((100% - 32px) / 3);
+  }
+}
+@media (min-width: 1100px) {
+  body .live-reviews-card {
+    flex-basis: calc((100% - 48px) / 4);
+  }
+}
+body .live-reviews-card__top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-inline-size: 0;
+}
+body .live-reviews-card__avatar {
+  position: relative;
+  flex: none;
+  inline-size: 40px;
+  block-size: 40px;
+}
+body .live-reviews-card__photo,
+body .live-reviews-card__initial {
+  display: block;
+  inline-size: 40px;
+  block-size: 40px;
+  border-radius: 50%;
+}
+body .live-reviews-card__photo {
+  object-fit: cover;
+}
+body .live-reviews-card__photo[hidden],
+body .live-reviews-card__initial[hidden] {
+  display: none;
+}
+body .live-reviews-card__initial {
+  background: #7e57c2;
+  color: #fff;
+  font-size: 18px;
   font-weight: 700;
+  line-height: 40px;
+  text-align: center;
+}
+body .live-reviews-card:nth-child(5n + 2) .live-reviews-card__initial {
+  background: #1565c0;
+}
+body .live-reviews-card:nth-child(5n + 3) .live-reviews-card__initial {
+  background: #00796b;
+}
+body .live-reviews-card:nth-child(5n + 4) .live-reviews-card__initial {
+  background: #c62828;
+}
+body .live-reviews-card:nth-child(5n + 5) .live-reviews-card__initial {
+  background: #5d4037;
+}
+body .live-reviews-card__g {
+  position: absolute;
+  inset-block-end: -3px;
+  inset-inline-end: -5px;
+  inline-size: 20px;
+  block-size: 20px;
+  padding: 2px;
+  border-radius: 50%;
+  background: #fff;
+}
+body .live-reviews-card__who {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+body .live-reviews-card__head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+body .live-reviews-card__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body .live-reviews-card__tick {
+  flex: none;
+}
+body .live-reviews-card__edited {
+  margin-inline-start: 4px;
 }
 body .live-reviews-card__meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 8px;
-  margin: 0 0 8px;
-  color: #34445b;
-  font-size: 14px;
+  color: #5f6368;
+  font-size: 13px;
+  line-height: 1.4;
 }
-body .live-reviews-card__stars {
-  color: #9a6b00;
-  letter-spacing: 1px;
-}
-body .live-reviews-card__stars[data-stars="4"] span:nth-child(n + 5),
-body .live-reviews-card__stars[data-stars="3"] span:nth-child(n + 4),
-body .live-reviews-card__stars[data-stars="2"] span:nth-child(n + 3),
-body .live-reviews-card__stars[data-stars="1"] span:nth-child(n + 2) {
-  opacity: 0.25;
+body .live-reviews-card .live-stars {
+  margin-block: 12px 8px;
 }
 body .live-reviews-card__text,
 body .live-reviews-card__only {
   margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
   unicode-bidi: plaintext;
 }
-body .live-reviews-card__only {
-  color: #34445b;
+body .live-reviews-card__text {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
 }
-body .live-reviews-slider__nav {
+body .live-reviews-card.is-open .live-reviews-card__text {
+  display: block;
+  -webkit-line-clamp: unset;
+  line-clamp: none;
+}
+body .live-reviews-card__only {
+  color: #5f6368;
+}
+body .live-reviews-card__more {
+  min-block-size: 24px;
+  margin-block-start: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #0b57d0;
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+body .live-reviews-card__more[hidden] {
+  display: none;
+}
+body .live-reviews-card__more:hover {
+  text-decoration: underline;
+}
+body .live-reviews-card__more:focus-visible {
+  outline: 3px solid #011532;
+  outline-offset: 2px;
+}
+body .live-reviews-slider__btn {
+  position: absolute;
+  inset-block-start: 50%;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 16px;
-  margin-block-start: 8px;
-}
-body .live-reviews-slider__btn {
-  min-inline-size: 44px;
-  min-block-size: 44px;
-  border: 1px solid #d9dce0;
+  inline-size: 44px;
+  block-size: 44px;
+  padding: 0;
+  border: 2px solid #fff;
   border-radius: 50%;
-  background: #fff;
-  color: #011532;
-  font-size: 24px;
-  line-height: 1;
+  background: #5f6368;
+  color: #fff;
   cursor: pointer;
+  transform: translateY(-50%);
+}
+body .live-reviews-slider__btn svg {
+  fill: currentColor;
+}
+body .live-reviews-slider__btn--prev {
+  inset-inline-start: -16px;
+}
+body .live-reviews-slider__btn--next {
+  inset-inline-end: -16px;
+}
+body .live-reviews-slider__btn:hover {
+  background: #3c4043;
 }
 body .live-reviews-slider__btn:disabled {
-  opacity: 0.4;
-  cursor: default;
+  visibility: hidden;
 }
 body .live-reviews-slider__btn:focus-visible {
   outline: 3px solid #011532;
   outline-offset: 2px;
 }
-body .live-reviews-slider__pos {
-  color: #34445b;
-  font-size: 14px;
+body .live-reviews-slider__dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-block-start: 14px;
+}
+body .live-reviews-slider__dots span {
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 50%;
+  background: #c4c7cc;
+}
+body .live-reviews-slider__dots span.is-on {
+  background: #202124;
+}
+body .live-reviews-slider__notice {
+  margin: 14px 0 0;
+  color: #5f6368;
+  font-size: 13px;
+  text-align: center;
+}
+@media (min-width: 600px) {
+  body .live-reviews-slider__dots {
+    display: none;
+  }
+}
+/* phone: the summary stacks and centres (owner's second reference image) */
+@media (max-width: 599px) {
+  body .live-reviews-band__title {
+    font-size: 24px;
+  }
+  body .live-reviews--band {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+  }
+  body .live-reviews__summary,
+  body .live-reviews__brand,
+  body .live-reviews__score,
+  body .live-reviews__meta {
+    align-items: center;
+    justify-content: center;
+  }
+  body .live-reviews-slider__btn--prev {
+    inset-inline-start: -8px;
+  }
+  body .live-reviews-slider__btn--next {
+    inset-inline-end: -8px;
+  }
 }
 
 /* ---- motion preference (WCAG 2.3.3 / IS 5568) ---------------------------------------

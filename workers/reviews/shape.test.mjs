@@ -1,7 +1,15 @@
 // node --test workers/reviews/   (also in npm prebuild)
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { decide, israelDate, originalText, shapeReviews, textDir } from "./shape.mjs";
+import {
+  decide,
+  israelDate,
+  monthsBefore,
+  originalText,
+  photoFetchUrl,
+  shapeReviews,
+  textDir,
+} from "./shape.mjs";
 
 const review = (over = {}) => ({
   reviewId: "r",
@@ -123,8 +131,9 @@ const shaped = (n, created = "2026-10-01") =>
     anon: false,
     name: `N${i}`,
     stars: 5,
-    date: "01/10/2026",
-    datetime: "2026-10-01",
+    // The shown date is kept older than 3 months so these tests exercise the other rules.
+    date: "01/06/2026",
+    datetime: "2026-06-01",
     edited: false,
     text: "x",
     dir: "rtl",
@@ -192,9 +201,109 @@ test("decide: ok carries only allowlisted fields, capped, with the fetch date in
     "dir",
     "edited",
     "name",
+    "photo",
     "stars",
     "text",
   ]);
   assert.equal(out.asOf, "2026-10-14");
   assert.equal(out.asOfText, "14/10/2026");
+});
+
+test("monthsBefore: calendar months, day clamped to the target month", () => {
+  assert.equal(monthsBefore("2026-12-14", 3), "2026-09-14");
+  assert.equal(monthsBefore("2026-05-31", 3), "2026-02-28");
+  assert.equal(monthsBefore("2026-02-15", 3), "2025-11-15");
+  assert.equal(monthsBefore("2026-01-10", 0), "2026-01-10");
+});
+
+test("decide: only reviews whose shown date is more than minAgeMonths ago (owner 2026-12-14)", () => {
+  const at = (datetime) => ({ ...shaped(1)[0], datetime });
+  const mix = [at("2026-10-01"), at("2026-07-14"), at("2026-07-13"), at("2026-01-01")];
+  const out = decide({
+    stored: stored(mix),
+    ledger: { ...ledger, minAgeMonths: 3 },
+    mode: "on",
+    now,
+  });
+  assert.equal(out.state, "ok");
+  assert.deepEqual(
+    out.reviews.map((r) => r.datetime),
+    ["2026-07-13", "2026-01-01"],
+  );
+  // a ledger without the field is read as 3 — never as "show everything"
+  const noField = decide({ stored: stored(mix), ledger, mode: "on", now });
+  assert.equal(noField.reviews.length, 2);
+  // nothing old enough → the slider hides, the summary card stays
+  assert.equal(
+    decide({ stored: stored([at("2026-10-01")]), ledger, mode: "on", now }).reason,
+    "none-old-enough",
+  );
+});
+
+test("decide: a photo passes only as a small base64 image data: URI", () => {
+  const ok = "data:image/jpeg;base64,/9j/4AAQSkZJRg==";
+  const bad = [
+    "https://lh3.googleusercontent.com/a/x=s80-c",
+    "data:image/svg+xml;base64,PHN2Zz4=",
+    "data:text/html;base64,PGI+",
+    'data:image/png;base64,abc"onerror=x',
+    "data:image/png;base64," + "A".repeat(20000),
+  ];
+  const withPhoto = (photo) => ({ ...shaped(1)[0], photo });
+  const out = decide({
+    stored: stored([withPhoto(ok), ...bad.map(withPhoto)]),
+    ledger,
+    mode: "on",
+    now,
+  });
+  assert.deepEqual(
+    out.reviews.map((r) => r.photo),
+    [ok, null, null, null, null, null],
+  );
+});
+
+test("photoFetchUrl: Google's user-content CDN only, resized to 80 px", () => {
+  assert.equal(
+    photoFetchUrl("https://lh3.googleusercontent.com/a-/ALV-abc=s120-c-rp-mo-br100"),
+    "https://lh3.googleusercontent.com/a-/ALV-abc=s80-c",
+  );
+  assert.equal(
+    photoFetchUrl("https://lh3.googleusercontent.com/a/xyz"),
+    "https://lh3.googleusercontent.com/a/xyz=s80-c",
+  );
+  assert.equal(photoFetchUrl("https://example.com/a.jpg"), null);
+  assert.equal(photoFetchUrl("http://lh3.googleusercontent.com/a"), null);
+  assert.equal(photoFetchUrl(undefined), null);
+});
+
+test("shapeReviews keeps the photo URL for the sync step, never for an anonymous reviewer", () => {
+  const raw = {
+    totalReviewCount: 2,
+    averageRating: 5,
+    reviews: [
+      {
+        starRating: "FIVE",
+        createTime: "2026-01-01T10:00:00Z",
+        reviewer: {
+          displayName: "A",
+          profilePhotoUrl: "https://lh3.googleusercontent.com/a/p=s120",
+        },
+      },
+      {
+        starRating: "FIVE",
+        createTime: "2026-01-02T10:00:00Z",
+        reviewer: {
+          isAnonymous: true,
+          profilePhotoUrl: "https://lh3.googleusercontent.com/a/q=s120",
+        },
+      },
+    ],
+  };
+  const out = shapeReviews(raw);
+  assert.equal(out.ok, true);
+  const byName = Object.fromEntries(
+    out.data.reviews.map((r) => [r.anon ? "anon" : r.name, r.photoUrl]),
+  );
+  assert.equal(byName.A, "https://lh3.googleusercontent.com/a/p=s80-c");
+  assert.equal(byName.anon, null);
 });
