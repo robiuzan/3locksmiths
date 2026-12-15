@@ -1429,6 +1429,18 @@ had split one query in Search Console (`docs/geo-observations.md` §1.2).
 > fix is in the mailbox, not the site: mark it "Not spam" and add a Gmail filter for
 > `notify@web3forms.com` with "Never send it to Spam". If leads seem to stop, check Spam first.
 
+> **2026-12-15 — the lead form's second copy (owner: "Full, like dangates"; the owner pre-approved the
+> form and privacy-page changes).** The form still posts natively to Web3Forms and is redirected to
+> `/thank-you/`, exactly as before. `public/assets/lead-app.js` (printed by `app/layout.tsx`, versioned by
+> `scripts/form.mjs` into `site.assets.leadAppJs`) also posts each lead to the WebSquad lead app
+> (`https://service.websquadinc.com/api/v1/public/lead`) behind a Cloudflare Turnstile check (widget
+> "Lead forms 2 - IL"), with the visit's landing path, referrer, `utm_*` and click ids. No form markup or
+> visible text changed. The site stores nothing in the browser and has no cookie banner, so there is no
+> first-touch block; attribution is read from the current URL only, as on dangates.co.il. The Turnstile
+> widget is rendered without a response field so no token reaches the Web3Forms e-mail. `/privacy-policy/`
+> (`scripts/pages.mjs` `privacyBody()`, updated 15 בדצמבר 2026) names WebSquad, Cloudflare/Turnstile, the
+> page/referrer/campaign data sent with the form, 36-month retention and the 30-day answer time.
+
 ### F.1 The verification token is hardcoded and drifts from the manifest — FIXED 2026-08-17
 
 > The token now lives in the roster (`analytics.googleSiteVerification`), synced into

@@ -6,6 +6,7 @@ import SiteAssets from "@/components/SiteAssets";
 import StickyCta from "@/components/StickyCta";
 import {
   getLiveHeadScript,
+  getLeadAppScriptSrc,
   getLiveScriptSrc,
   getReviewsScriptSrc,
   getSite,
@@ -60,6 +61,14 @@ const liveJs = getLiveScriptSrc();
  * It is idempotent and does nothing on a page without a slider shell.
  */
 const reviewsJs = getReviewsScriptSrc();
+
+/**
+ * The lead form's second copy (public/assets/lead-app.js): after the form's native Web3Forms post is
+ * set up as before, it also posts each lead to the WebSquad lead app behind a Cloudflare Turnstile
+ * check. A plain deferred <script src> for the same reason as live.js above; it does nothing on a
+ * page without a Web3Forms form and is idempotent.
+ */
+const leadAppJs = getLeadAppScriptSrc();
 
 /** CDN host for manifest-managed media (the OG card today). Drives the <head> preconnect. */
 const mediaHost = manifest.images?.mediaHost;
@@ -190,6 +199,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
         {liveJs && <script src={liveJs} defer />}
         {reviewsJs && <script src={reviewsJs} defer />}
+        {leadAppJs && <script src={leadAppJs} defer />}
       </body>
     </html>
   );

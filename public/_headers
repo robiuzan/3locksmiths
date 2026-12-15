@@ -36,6 +36,9 @@
   #   imgquarry.com            manifest media host (OG card, preconnected in <head>) — and
   #                            connect-src for the status switch, /status/fleet.json (live.js)
   #   api.web3forms.com        the lead form POST — needs connect-src AND form-action
+  #   service.websquadinc.com  the lead form's second copy (public/assets/lead-app.js) — connect-src
+  #   challenges.cloudflare.com  the Turnstile bot check in front of that copy — script-src,
+  #                            frame-src (the widget iframe) and connect-src (its own calls)
   #   wa.me                    WhatsApp deep links (navigation, so form-action/frame not needed)
   #
   # 'unsafe-inline' in script-src is UNAVOIDABLE here, and that is worth stating plainly rather
@@ -52,7 +55,7 @@
   # resources, not against inline script. Enforcing it may never be fully reachable without
   # changing the port itself — see docs/optimization-backlog.md §12.5.
   # ---------------------------------------------------------------------------------------
-  Content-Security-Policy-Report-Only: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https://www.googletagmanager.com https://imgquarry.com; connect-src 'self' https://api.web3forms.com https://www.googletagmanager.com https://imgquarry.com; frame-src https://www.googletagmanager.com; form-action 'self' https://api.web3forms.com
+  Content-Security-Policy-Report-Only: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://www.googletagmanager.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https://www.googletagmanager.com https://imgquarry.com; connect-src 'self' https://api.web3forms.com https://www.googletagmanager.com https://imgquarry.com https://service.websquadinc.com https://challenges.cloudflare.com; frame-src https://www.googletagmanager.com https://challenges.cloudflare.com; form-action 'self' https://api.web3forms.com
 
 # The App Router writes an `index.txt` RSC flight payload beside every route (111 of them),
 # served 200 as text/plain, each a near-copy of its page. robots.txt is `Allow: /`, so nothing

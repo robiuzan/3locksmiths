@@ -24,13 +24,15 @@
  *
  * Idempotent: every form is marked `data-form-normalized` and skipped on re-runs.
  */
-import { readFileSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse } from "node-html-parser";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const FILE = join(ROOT, "content", "site.json");
+const LEAD_APP_JS = join(ROOT, "public", "assets", "lead-app.js");
 
 const site = JSON.parse(readFileSync(FILE, "utf8"));
 
@@ -195,6 +197,20 @@ for (const page of site.pages) {
     process.exit(1);
   }
 }
+
+// The lead form's second copy (WebSquad lead app + Turnstile): a deferred script, versioned by
+// content so a returning visitor never runs a stale copy. It adds NO markup to the form — the
+// Turnstile host <div> is created in the browser on the first touch — and the form still posts to
+// Web3Forms natively. app/layout.tsx prints the <script>.
+if (!existsSync(LEAD_APP_JS)) {
+  console.error("\nFORM PROBLEM: public/assets/lead-app.js is missing.");
+  process.exit(1);
+}
+const leadAppHash = createHash("sha256")
+  .update(readFileSync(LEAD_APP_JS))
+  .digest("hex")
+  .slice(0, 12);
+site.assets.leadAppJs = `/assets/lead-app.js?v=${leadAppHash}`;
 
 writeFileSync(FILE, JSON.stringify(site, null, 2), "utf8");
 console.log(

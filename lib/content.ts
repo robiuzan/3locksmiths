@@ -74,6 +74,8 @@ export interface SiteData {
     liveJs?: string;
     /** The versioned URL of public/assets/reviews.js, present only in live mode — see getReviewsScriptSrc(). */
     reviewsJs?: string;
+    /** The versioned URL of public/assets/lead-app.js — see getLeadAppScriptSrc(). */
+    leadAppJs?: string;
   };
   pages: SitePage[];
 }
@@ -130,6 +132,15 @@ export function getLiveScriptSrc(): string | null {
  */
 export function getReviewsScriptSrc(): string | null {
   return site.assets.reviewsJs ?? null;
+}
+
+/**
+ * The URL of public/assets/lead-app.js (`?v=` content hash): the lead form's second copy, posted to
+ * the WebSquad lead app behind a Cloudflare Turnstile check. The form itself is untouched; it still
+ * posts to Web3Forms natively. Written by scripts/form.mjs.
+ */
+export function getLeadAppScriptSrc(): string | null {
+  return site.assets.leadAppJs ?? null;
 }
 
 export function getFrontPage(): SitePage {
